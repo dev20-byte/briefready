@@ -1,0 +1,6 @@
+{
+  "name": "BriefReady",
+  "description": "Turns a vague client request into a clear, quote-verified, editable project brief with missing-decision checks and plain-language questions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
