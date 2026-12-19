@@ -1,6 +1,7 @@
 import type {
   BriefItem,
   ClientQuestion,
+  ContradictionFlag,
   DeliverableCheck,
   VagueFlag,
 } from '../shared/types.ts';
@@ -20,9 +21,16 @@ export interface ExportPayload {
   executiveSummary: string;
   items: BriefItem[];
   vagueFlags: VagueFlag[];
+  contradictions?: ContradictionFlag[];
   checklist: DeliverableCheck[];
   questions: ClientQuestion[];
   sections: ExportSections;
+}
+
+function formatMessageRef(item: BriefItem): string {
+  if (!item.quoteMessageRef) return '';
+  const { sender, timestamp, messageIndex } = item.quoteMessageRef;
+  return ` (${sender}${timestamp ? `, ${timestamp}` : ''} · Msg #${messageIndex})`;
 }
 
 export function formatQuestionsMessage(questions: ClientQuestion[], projectTitle?: string): string {
@@ -74,11 +82,32 @@ export function formatChecklistText(checklist: DeliverableCheck[], markdown = tr
 }
 
 export function formatBriefMarkdown(data: ExportPayload): string {
-  const { projectTitle, executiveSummary, items, vagueFlags, checklist, questions, sections } = data;
+  const {
+    projectTitle,
+    executiveSummary,
+    items,
+    vagueFlags,
+    contradictions = [],
+    checklist,
+    questions,
+    sections,
+  } = data;
   const parts: string[] = [`# ${projectTitle || 'Project Brief'}`, ''];
 
   if (sections.summary) {
     parts.push(executiveSummary, '');
+  }
+
+  if (contradictions.length > 0) {
+    parts.push('## Conflicts to Resolve');
+    for (const c of contradictions) {
+      parts.push(
+        `- **${c.title}** — ${c.detail}${
+          c.excerptA && c.excerptB ? ` ("${c.excerptA}" vs "${c.excerptB}")` : ''
+        }`
+      );
+    }
+    parts.push('');
   }
 
   const confirmed = items.filter((i) => i.status === 'confirmed');
@@ -92,7 +121,7 @@ export function formatBriefMarkdown(data: ExportPayload): string {
     } else {
       for (const item of confirmed) {
         const edited = item.userEdited ? ' *(user edited)*' : '';
-        const quote = item.quote ? ` — Quote: "${item.quote}"` : '';
+        const quote = item.quote ? ` — Quote: "${item.quote}"${formatMessageRef(item)}` : '';
         parts.push(`- **${item.category}: ${item.title}** — ${item.summary}${quote}${edited}`);
       }
     }
@@ -106,7 +135,7 @@ export function formatBriefMarkdown(data: ExportPayload): string {
     } else {
       for (const item of unclear) {
         const edited = item.userEdited ? ' *(user edited)*' : '';
-        const quote = item.quote ? ` — Quote: "${item.quote}"` : '';
+        const quote = item.quote ? ` — Quote: "${item.quote}"${formatMessageRef(item)}` : '';
         parts.push(`- **${item.category}: ${item.title}** — ${item.summary}${quote}${edited}`);
       }
     }
@@ -161,11 +190,28 @@ export function formatBriefMarkdown(data: ExportPayload): string {
 }
 
 export function formatBriefPlainText(data: ExportPayload): string {
-  const { projectTitle, executiveSummary, items, vagueFlags, checklist, questions, sections } = data;
+  const {
+    projectTitle,
+    executiveSummary,
+    items,
+    vagueFlags,
+    contradictions = [],
+    checklist,
+    questions,
+    sections,
+  } = data;
   const parts: string[] = [projectTitle || 'Project Brief', '='.repeat(Math.min((projectTitle || 'Project Brief').length, 48)), ''];
 
   if (sections.summary) {
     parts.push(executiveSummary, '');
+  }
+
+  if (contradictions.length > 0) {
+    parts.push('CONFLICTS TO RESOLVE');
+    for (const c of contradictions) {
+      parts.push(`- ${c.title}: ${c.detail}`);
+    }
+    parts.push('');
   }
 
   const confirmed = items.filter((i) => i.status === 'confirmed');
@@ -179,7 +225,7 @@ export function formatBriefPlainText(data: ExportPayload): string {
     } else {
       for (const item of confirmed) {
         const edited = item.userEdited ? ' (edited)' : '';
-        const quote = item.quote ? ` [Source: "${item.quote}"]` : '';
+        const quote = item.quote ? ` [Source: "${item.quote}"${formatMessageRef(item)}]` : '';
         parts.push(`- ${item.title}: ${item.summary}${quote}${edited}`);
       }
     }

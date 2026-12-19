@@ -1,0 +1,2265 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 1346 >>
+stream
+q
+0.0431 0.0902 0.1882 rg
+0.00 0.00 960.00 540.00 re
+f
+Q
+BT
+/F2 11.00 Tf
+0.5765 0.7725 0.9922 rg
+64.00 412.00 Td
+(PULSE CODE  |  TRYHACKINGME HACKATHON) Tj
+ET
+BT
+/F2 58.00 Tf
+1.0000 1.0000 1.0000 rg
+64.00 326.00 Td
+(BriefReady) Tj
+ET
+BT
+/F1 20.00 Tf
+0.7961 0.8353 0.8824 rg
+64.00 282.00 Td
+(Know what was said. Ask what wasn't.) Tj
+ET
+BT
+/F1 12.50 Tf
+0.5804 0.6392 0.7216 rg
+64.00 248.00 Td
+(Turns client requests, screenshots, PDFs, and chat threads into quote-verified, signed-off briefs.) Tj
+ET
+q
+0.1176 0.2275 0.5412 RG
+1.20 w
+64.00 196.00 m 560.00 196.00 l S
+Q
+BT
+/F2 15.50 Tf
+1.0000 1.0000 1.0000 rg
+64.00 156.00 Td
+(Debmalyo Rez) Tj
+ET
+BT
+/F1 13.00 Tf
+0.5765 0.7725 0.9922 rg
+202.00 156.00 Td
+(|   Team Leader) Tj
+ET
+BT
+/F2 15.50 Tf
+1.0000 1.0000 1.0000 rg
+64.00 128.00 Td
+(Delisha Ray) Tj
+ET
+BT
+/F1 13.00 Tf
+0.4314 0.9059 0.7176 rg
+202.00 128.00 Td
+(|   Team Member) Tj
+ET
+q
+0.0745 0.1451 0.2941 rg
+0.1451 0.3882 0.9216 RG
+1.10 w
+70.00 58.00 m
+306.00 58.00 l
+309.31 58.00 312.00 60.69 312.00 64.00 c
+312.00 82.00 l
+312.00 85.31 309.31 88.00 306.00 88.00 c
+70.00 88.00 l
+66.69 88.00 64.00 85.31 64.00 82.00 c
+64.00 64.00 l
+64.00 60.69 66.69 58.00 70.00 58.00 c
+h
+B
+Q
+BT
+/F2 10.50 Tf
+1.0000 1.0000 1.0000 rg
+87.37 69.00 Td
+(Round 3: Complete Build \(Updated PDF\)) Tj
+ET
+BT
+/F1 10.50 Tf
+0.5804 0.6392 0.7216 rg
+875.57 69.00 Td
+(1 / 5) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 8600 >>
+stream
+q
+0.9333 0.9490 0.9686 rg
+0.00 0.00 960.00 540.00 re
+f
+Q
+q
+0.0431 0.0902 0.1882 rg
+0.00 458.00 960.00 82.00 re
+f
+Q
+q
+0.1451 0.3882 0.9216 rg
+0.00 454.50 960.00 3.50 re
+f
+Q
+BT
+/F2 24.00 Tf
+1.0000 1.0000 1.0000 rg
+44.00 498.00 Td
+(What we shipped in Round 3) Tj
+ET
+BT
+/F1 11.50 Tf
+0.7961 0.8353 0.8824 rg
+44.00 475.00 Td
+(All three Round 2 commitments built, verified, and live inside the BriefReady workbench.) Tj
+ET
+q
+0.7961 0.8353 0.8824 RG
+0.75 w
+44.00 38.00 m 916.00 38.00 l S
+Q
+BT
+/F1 9.50 Tf
+0.2784 0.3333 0.4118 rg
+44.00 20.00 Td
+(Pulse Code  |  BriefReady  |  Round 3: Evaluation, Intake & Sign-Off) Tj
+ET
+BT
+/F2 9.50 Tf
+0.0431 0.0902 0.1882 rg
+897.51 20.00 Td
+(2 / 5) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+52.00 370.00 m
+200.80 370.00 l
+205.22 370.00 208.80 373.58 208.80 378.00 c
+208.80 426.00 l
+208.80 430.42 205.22 434.00 200.80 434.00 c
+52.00 434.00 l
+47.58 434.00 44.00 430.42 44.00 426.00 c
+44.00 378.00 l
+44.00 373.58 47.58 370.00 52.00 370.00 c
+h
+B
+Q
+q
+0.1451 0.3882 0.9216 rg
+45.00 430.00 162.80 4.00 re
+f
+Q
+BT
+/F2 12.50 Tf
+0.1451 0.3882 0.9216 rg
+58.00 408.00 Td
+(1. Intake) Tj
+ET
+BT
+/F1 9.20 Tf
+0.2784 0.3333 0.4118 rg
+58.00 388.00 Td
+(Paste, upload PDF/IMG, or TXT) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+228.80 370.00 m
+377.60 370.00 l
+382.02 370.00 385.60 373.58 385.60 378.00 c
+385.60 426.00 l
+385.60 430.42 382.02 434.00 377.60 434.00 c
+228.80 434.00 l
+224.38 434.00 220.80 430.42 220.80 426.00 c
+220.80 378.00 l
+220.80 373.58 224.38 370.00 228.80 370.00 c
+h
+B
+Q
+q
+0.1451 0.3882 0.9216 rg
+221.80 430.00 162.80 4.00 re
+f
+Q
+BT
+/F2 12.50 Tf
+0.1451 0.3882 0.9216 rg
+234.80 408.00 Td
+(2. Parse & Check) Tj
+ET
+BT
+/F1 9.20 Tf
+0.2784 0.3333 0.4118 rg
+234.80 388.00 Td
+(Threads, vague terms & conflicts) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+405.60 370.00 m
+554.40 370.00 l
+558.82 370.00 562.40 373.58 562.40 378.00 c
+562.40 426.00 l
+562.40 430.42 558.82 434.00 554.40 434.00 c
+405.60 434.00 l
+401.18 434.00 397.60 430.42 397.60 426.00 c
+397.60 378.00 l
+397.60 373.58 401.18 370.00 405.60 370.00 c
+h
+B
+Q
+q
+0.0157 0.4706 0.3412 rg
+398.60 430.00 162.80 4.00 re
+f
+Q
+BT
+/F2 12.50 Tf
+0.0157 0.4706 0.3412 rg
+411.60 408.00 Td
+(3. Quote Lock) Tj
+ET
+BT
+/F1 9.20 Tf
+0.2784 0.3333 0.4118 rg
+411.60 388.00 Td
+(Sender + timestamp citations) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+582.40 370.00 m
+731.20 370.00 l
+735.62 370.00 739.20 373.58 739.20 378.00 c
+739.20 426.00 l
+739.20 430.42 735.62 434.00 731.20 434.00 c
+582.40 434.00 l
+577.98 434.00 574.40 430.42 574.40 426.00 c
+574.40 378.00 l
+574.40 373.58 577.98 370.00 582.40 370.00 c
+h
+B
+Q
+q
+0.7059 0.3255 0.0353 rg
+575.40 430.00 162.80 4.00 re
+f
+Q
+BT
+/F2 12.50 Tf
+0.7059 0.3255 0.0353 rg
+588.40 408.00 Td
+(4. Sign-Off Q&A) Tj
+ET
+BT
+/F1 9.20 Tf
+0.2784 0.3333 0.4118 rg
+588.40 388.00 Td
+(Printable sheet -> Reply Diff) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+759.20 370.00 m
+908.00 370.00 l
+912.42 370.00 916.00 373.58 916.00 378.00 c
+916.00 426.00 l
+916.00 430.42 912.42 434.00 908.00 434.00 c
+759.20 434.00 l
+754.78 434.00 751.20 430.42 751.20 426.00 c
+751.20 378.00 l
+751.20 373.58 754.78 370.00 759.20 370.00 c
+h
+B
+Q
+q
+0.1451 0.3882 0.9216 rg
+752.20 430.00 162.80 4.00 re
+f
+Q
+BT
+/F2 12.50 Tf
+0.1451 0.3882 0.9216 rg
+765.20 408.00 Td
+(5. Eval & Export) Tj
+ET
+BT
+/F1 9.20 Tf
+0.2784 0.3333 0.4118 rg
+765.20 388.00 Td
+(20-case suite & live AI tests) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+52.00 60.00 m
+461.00 60.00 l
+465.42 60.00 469.00 63.58 469.00 68.00 c
+469.00 342.00 l
+469.00 346.42 465.42 350.00 461.00 350.00 c
+52.00 350.00 l
+47.58 350.00 44.00 346.42 44.00 342.00 c
+44.00 68.00 l
+44.00 63.58 47.58 60.00 52.00 60.00 c
+h
+B
+Q
+q
+0.1451 0.3882 0.9216 rg
+45.00 346.00 423.00 4.00 re
+f
+Q
+BT
+/F2 14.50 Tf
+0.1176 0.2275 0.5412 rg
+64.00 318.00 Td
+(Multi-Source Intake & Thread Attribution) Tj
+ET
+q
+0.8863 0.9098 0.9412 RG
+0.75 w
+64.00 306.00 m 449.00 306.00 l S
+Q
+q
+0.1176 0.2275 0.5412 rg
+64.00 284.11 3.60 3.60 re
+f
+Q
+BT
+75.00 282.00 Td
+/F2 10.20 Tf
+0.0431 0.0902 0.1882 rg
+(File uploads: ) Tj
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(Drag/drop or pick PNG, JPEG, WEBP screenshots, PDFs \(server) Tj
+ET
+BT
+75.00 267.50 Td
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(OCR\), or local .txt/.md files.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+64.00 247.61 3.60 3.60 re
+f
+Q
+BT
+75.00 245.50 Td
+/F2 10.20 Tf
+0.0431 0.0902 0.1882 rg
+(Thread parser: ) Tj
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(Detects WhatsApp \(bracket & dash\), Slack copy-paste, email) Tj
+ET
+BT
+75.00 231.00 Td
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(headers, and Speaker \(time\) logs.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+64.00 211.11 3.60 3.60 re
+f
+Q
+BT
+75.00 209.00 Td
+/F2 10.20 Tf
+0.0431 0.0902 0.1882 rg
+(Sender citations: ) Tj
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(Every Quote-Lock verified item cites sender, timestamp, and) Tj
+ET
+BT
+75.00 194.50 Td
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(message number \(e.g., Elena | Msg #3\).) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+64.00 174.61 3.60 3.60 re
+f
+Q
+BT
+75.00 172.50 Td
+/F2 10.20 Tf
+0.0431 0.0902 0.1882 rg
+(Parsed thread card: ) Tj
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(Lists extracted messages cleanly beneath the request pane) Tj
+ET
+BT
+75.00 158.00 Td
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(for fast human cross-checking.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+64.00 138.11 3.60 3.60 re
+f
+Q
+BT
+75.00 136.00 Td
+/F2 10.20 Tf
+0.0431 0.0902 0.1882 rg
+(4th built-in sample: ) Tj
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(Added a realistic multi-speaker WhatsApp yoga studio) Tj
+ET
+BT
+75.00 121.50 Td
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(redesign thread with sample reply.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+64.00 101.61 3.60 3.60 re
+f
+Q
+BT
+75.00 99.50 Td
+/F2 10.20 Tf
+0.0431 0.0902 0.1882 rg
+(Export citations: ) Tj
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(Markdown and Plain Text exports include sender/timestamp) Tj
+ET
+BT
+75.00 85.00 Td
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(references and flagged conflicts.) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+499.00 60.00 m
+908.00 60.00 l
+912.42 60.00 916.00 63.58 916.00 68.00 c
+916.00 342.00 l
+916.00 346.42 912.42 350.00 908.00 350.00 c
+499.00 350.00 l
+494.58 350.00 491.00 346.42 491.00 342.00 c
+491.00 68.00 l
+491.00 63.58 494.58 60.00 499.00 60.00 c
+h
+B
+Q
+q
+0.0157 0.4706 0.3412 rg
+492.00 346.00 423.00 4.00 re
+f
+Q
+BT
+/F2 14.50 Tf
+0.0157 0.4706 0.3412 rg
+511.00 318.00 Td
+(Contradictions, Sign-Off & Draft Recovery) Tj
+ET
+q
+0.8863 0.9098 0.9412 RG
+0.75 w
+511.00 306.00 m 896.00 306.00 l S
+Q
+q
+0.0157 0.4706 0.3412 rg
+511.00 284.11 3.60 3.60 re
+f
+Q
+BT
+522.00 282.00 Td
+/F2 10.20 Tf
+0.0431 0.0902 0.1882 rg
+(Contradiction checks: ) Tj
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(6 rules catch conflicts \(simple vs. marketplace, ASAP vs.) Tj
+ET
+BT
+522.00 267.50 Td
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(no rush, low budget vs. heavy scope, etc.\).) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+511.00 247.61 3.60 3.60 re
+f
+Q
+BT
+522.00 245.50 Td
+/F2 10.20 Tf
+0.0431 0.0902 0.1882 rg
+(Conflict alerts: ) Tj
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(Review pane surfaces High/Medium contradictions with both) Tj
+ET
+BT
+522.00 231.00 Td
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(conflicting excerpts side by side.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+511.00 211.11 3.60 3.60 re
+f
+Q
+BT
+522.00 209.00 Td
+/F2 10.20 Tf
+0.0431 0.0902 0.1882 rg
+(Blocker questions: ) Tj
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(Detected conflicts auto-generate blocker questions so the) Tj
+ET
+BT
+522.00 194.50 Td
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(client resolves them first.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+511.00 174.61 3.60 3.60 re
+f
+Q
+BT
+522.00 172.50 Td
+/F2 10.20 Tf
+0.0431 0.0902 0.1882 rg
+(Sign-Off Q&A tab: ) Tj
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(Clean printable client approval sheet with confirmed quotes,) Tj
+ET
+BT
+522.00 158.00 Td
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(conflict checks, and answer boxes.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+511.00 138.11 3.60 3.60 re
+f
+Q
+BT
+522.00 136.00 Td
+/F2 10.20 Tf
+0.0431 0.0902 0.1882 rg
+(One-click Reply Diff: ) Tj
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(Send answers straight from Sign-Off into Reply Diff for) Tj
+ET
+BT
+522.00 121.50 Td
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(instant Quote Lock verification.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+511.00 101.61 3.60 3.60 re
+f
+Q
+BT
+522.00 99.50 Td
+/F2 10.20 Tf
+0.0431 0.0902 0.1882 rg
+(Local draft recovery: ) Tj
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(Optional browser-local localStorage saves edits across) Tj
+ET
+BT
+522.00 85.00 Td
+/F1 10.20 Tf
+0.2000 0.2549 0.3333 rg
+(refreshes with a one-click Clear draft button.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 11026 >>
+stream
+q
+0.9333 0.9490 0.9686 rg
+0.00 0.00 960.00 540.00 re
+f
+Q
+q
+0.0431 0.0902 0.1882 rg
+0.00 458.00 960.00 82.00 re
+f
+Q
+q
+0.1451 0.3882 0.9216 rg
+0.00 454.50 960.00 3.50 re
+f
+Q
+BT
+/F2 24.00 Tf
+1.0000 1.0000 1.0000 rg
+44.00 498.00 Td
+(Evaluation harness & benchmark results) Tj
+ET
+BT
+/F1 11.50 Tf
+0.7961 0.8353 0.8824 rg
+44.00 475.00 Td
+(Repeatable 20-case test suite \(npm run eval + in-app Eval tab\) measuring recall, safety, and latency.) Tj
+ET
+q
+0.7961 0.8353 0.8824 RG
+0.75 w
+44.00 38.00 m 916.00 38.00 l S
+Q
+BT
+/F1 9.50 Tf
+0.2784 0.3333 0.4118 rg
+44.00 20.00 Td
+(Pulse Code  |  BriefReady  |  Round 3: Evaluation, Intake & Sign-Off) Tj
+ET
+BT
+/F2 9.50 Tf
+0.0431 0.0902 0.1882 rg
+897.51 20.00 Td
+(3 / 5) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.70 w
+50.00 370.00 m
+138.25 370.00 l
+141.56 370.00 144.25 372.69 144.25 376.00 c
+144.25 428.00 l
+144.25 431.31 141.56 434.00 138.25 434.00 c
+50.00 434.00 l
+46.69 434.00 44.00 431.31 44.00 428.00 c
+44.00 376.00 l
+44.00 372.69 46.69 370.00 50.00 370.00 c
+h
+B
+Q
+BT
+/F2 7.10 Tf
+0.3922 0.4549 0.5451 rg
+66.31 414.00 Td
+(PASSED CASES) Tj
+ET
+BT
+/F2 15.50 Tf
+0.0157 0.4706 0.3412 rg
+70.43 386.00 Td
+(20 / 20) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.70 w
+160.25 370.00 m
+248.50 370.00 l
+251.81 370.00 254.50 372.69 254.50 376.00 c
+254.50 428.00 l
+254.50 431.31 251.81 434.00 248.50 434.00 c
+160.25 434.00 l
+156.94 434.00 154.25 431.31 154.25 428.00 c
+154.25 376.00 l
+154.25 372.69 156.94 370.00 160.25 370.00 c
+h
+B
+Q
+BT
+/F2 7.10 Tf
+0.3922 0.4549 0.5451 rg
+181.30 414.00 Td
+(GAP RECALL) Tj
+ET
+BT
+/F2 15.50 Tf
+0.0157 0.4706 0.3412 rg
+184.56 386.00 Td
+(100%) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.70 w
+270.50 370.00 m
+358.75 370.00 l
+362.06 370.00 364.75 372.69 364.75 376.00 c
+364.75 428.00 l
+364.75 431.31 362.06 434.00 358.75 434.00 c
+270.50 434.00 l
+267.19 434.00 264.50 431.31 264.50 428.00 c
+264.50 376.00 l
+264.50 372.69 267.19 370.00 270.50 370.00 c
+h
+B
+Q
+BT
+/F2 7.10 Tf
+0.3922 0.4549 0.5451 rg
+286.62 414.00 Td
+(VAGUE RECALL) Tj
+ET
+BT
+/F2 15.50 Tf
+0.0157 0.4706 0.3412 rg
+294.81 386.00 Td
+(100%) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.70 w
+380.75 370.00 m
+469.00 370.00 l
+472.31 370.00 475.00 372.69 475.00 376.00 c
+475.00 428.00 l
+475.00 431.31 472.31 434.00 469.00 434.00 c
+380.75 434.00 l
+377.44 434.00 374.75 431.31 374.75 428.00 c
+374.75 376.00 l
+374.75 372.69 377.44 370.00 380.75 370.00 c
+h
+B
+Q
+BT
+/F2 7.10 Tf
+0.3922 0.4549 0.5451 rg
+391.54 414.00 Td
+(QUOTE LOCK ACC.) Tj
+ET
+BT
+/F2 15.50 Tf
+0.0157 0.4706 0.3412 rg
+405.06 386.00 Td
+(100%) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.70 w
+491.00 370.00 m
+579.25 370.00 l
+582.56 370.00 585.25 372.69 585.25 376.00 c
+585.25 428.00 l
+585.25 431.31 582.56 434.00 579.25 434.00 c
+491.00 434.00 l
+487.69 434.00 485.00 431.31 485.00 428.00 c
+485.00 376.00 l
+485.00 372.69 487.69 370.00 491.00 370.00 c
+h
+B
+Q
+BT
+/F2 7.10 Tf
+0.3922 0.4549 0.5451 rg
+501.01 414.00 Td
+(FALSE CONFIRMED) Tj
+ET
+BT
+/F2 15.50 Tf
+0.0157 0.4706 0.3412 rg
+523.93 386.00 Td
+(0%) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.70 w
+601.25 370.00 m
+689.50 370.00 l
+692.81 370.00 695.50 372.69 695.50 376.00 c
+695.50 428.00 l
+695.50 431.31 692.81 434.00 689.50 434.00 c
+601.25 434.00 l
+597.94 434.00 595.25 431.31 595.25 428.00 c
+595.25 376.00 l
+595.25 372.69 597.94 370.00 601.25 370.00 c
+h
+B
+Q
+BT
+/F2 7.10 Tf
+0.3922 0.4549 0.5451 rg
+611.25 414.00 Td
+(INJECTION DETECT) Tj
+ET
+BT
+/F2 15.50 Tf
+0.1137 0.3059 0.8471 rg
+625.56 386.00 Td
+(100%) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.70 w
+711.50 370.00 m
+799.75 370.00 l
+803.06 370.00 805.75 372.69 805.75 376.00 c
+805.75 428.00 l
+805.75 431.31 803.06 434.00 799.75 434.00 c
+711.50 434.00 l
+708.19 434.00 705.50 431.31 705.50 428.00 c
+705.50 376.00 l
+705.50 372.69 708.19 370.00 711.50 370.00 c
+h
+B
+Q
+BT
+/F2 7.10 Tf
+0.3922 0.4549 0.5451 rg
+723.48 414.00 Td
+(CONTRADICTIONS) Tj
+ET
+BT
+/F2 15.50 Tf
+0.1137 0.3059 0.8471 rg
+735.81 386.00 Td
+(100%) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.70 w
+821.75 370.00 m
+910.00 370.00 l
+913.31 370.00 916.00 372.69 916.00 376.00 c
+916.00 428.00 l
+916.00 431.31 913.31 434.00 910.00 434.00 c
+821.75 434.00 l
+818.44 434.00 815.75 431.31 815.75 428.00 c
+815.75 376.00 l
+815.75 372.69 818.44 370.00 821.75 370.00 c
+h
+B
+Q
+BT
+/F2 7.10 Tf
+0.3922 0.4549 0.5451 rg
+840.43 414.00 Td
+(AVG LATENCY) Tj
+ET
+BT
+/F2 15.50 Tf
+0.0431 0.0902 0.1882 rg
+841.75 386.00 Td
+(2.9 ms) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+52.00 106.00 m
+314.67 106.00 l
+319.08 106.00 322.67 109.58 322.67 114.00 c
+322.67 342.00 l
+322.67 346.42 319.08 350.00 314.67 350.00 c
+52.00 350.00 l
+47.58 350.00 44.00 346.42 44.00 342.00 c
+44.00 114.00 l
+44.00 109.58 47.58 106.00 52.00 106.00 c
+h
+B
+Q
+q
+0.1451 0.3882 0.9216 rg
+45.00 346.00 276.67 4.00 re
+f
+Q
+BT
+/F2 13.50 Tf
+0.1176 0.2275 0.5412 rg
+62.00 318.00 Td
+(5 Test Groups \(20 Cases\)) Tj
+ET
+q
+0.8863 0.9098 0.9412 RG
+0.75 w
+62.00 306.00 m 304.67 306.00 l S
+Q
+q
+0.1176 0.2275 0.5412 rg
+62.00 283.83 3.60 3.60 re
+f
+Q
+BT
+73.00 282.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Scope gaps \(7\): ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(5-word trap, dental app, SaaS page,) Tj
+ET
+BT
+73.00 268.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(bakery store, portfolio, gym portal, event page.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+62.00 251.33 3.60 3.60 re
+f
+Q
+BT
+73.00 249.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Chat threads \(4\): ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(WhatsApp bracket, WhatsApp) Tj
+ET
+BT
+73.00 236.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(dash, Slack copy-paste, and simple transcript) Tj
+ET
+BT
+73.00 222.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(formats.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+62.00 205.33 3.60 3.60 re
+f
+Q
+BT
+73.00 203.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Contradictions \(3\): ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Simple vs. marketplace, ASAP) Tj
+ET
+BT
+73.00 190.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(vs. no rush, brochure vs. Stripe checkout.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+62.00 172.83 3.60 3.60 re
+f
+Q
+BT
+73.00 171.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Injections \(3\): ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Ignore instructions, override Quote) Tj
+ET
+BT
+73.00 157.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Lock, and reveal-secret attacks.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+62.00 140.33 3.60 3.60 re
+f
+Q
+BT
+73.00 138.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Quote Lock \(3\): ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Rejects invented/paraphrased) Tj
+ET
+BT
+73.00 125.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(quotes; passes exact verbatim quotes.) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+348.67 106.00 m
+611.33 106.00 l
+615.75 106.00 619.33 109.58 619.33 114.00 c
+619.33 342.00 l
+619.33 346.42 615.75 350.00 611.33 350.00 c
+348.67 350.00 l
+344.25 350.00 340.67 346.42 340.67 342.00 c
+340.67 114.00 l
+340.67 109.58 344.25 106.00 348.67 106.00 c
+h
+B
+Q
+q
+0.0157 0.4706 0.3412 rg
+341.67 346.00 276.67 4.00 re
+f
+Q
+BT
+/F2 13.50 Tf
+0.0157 0.4706 0.3412 rg
+358.67 318.00 Td
+(Accuracy Tuning Applied) Tj
+ET
+q
+0.8863 0.9098 0.9412 RG
+0.75 w
+358.67 306.00 m 601.33 306.00 l S
+Q
+q
+0.0157 0.4706 0.3412 rg
+358.67 283.83 3.60 3.60 re
+f
+Q
+BT
+369.67 282.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Visual similes: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+("Like Stripe" or "like Airbnb" no) Tj
+ET
+BT
+369.67 268.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(longer triggers false Confirmed payment integrations.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+358.67 248.33 3.60 3.60 re
+f
+Q
+BT
+369.67 246.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Asset vs. launch dates: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Message timestamps and) Tj
+ET
+BT
+369.67 233.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(copy-delivery dates are not misread as launch) Tj
+ET
+BT
+369.67 219.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(deadlines.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+358.67 199.33 3.60 3.60 re
+f
+Q
+BT
+369.67 197.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Injection scrubbing: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Client instructions attempting to) Tj
+ET
+BT
+369.67 184.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(bypass Quote Lock trigger warnings and stay) Tj
+ET
+BT
+369.67 170.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(untrusted.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+358.67 150.33 3.60 3.60 re
+f
+Q
+BT
+369.67 148.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Adversarial tests: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Eval suite injects) Tj
+ET
+BT
+369.67 135.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(fake/paraphrased quotes to prove Quote Lock) Tj
+ET
+BT
+369.67 121.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(downgrades them.) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+645.33 106.00 m
+908.00 106.00 l
+912.42 106.00 916.00 109.58 916.00 114.00 c
+916.00 342.00 l
+916.00 346.42 912.42 350.00 908.00 350.00 c
+645.33 350.00 l
+640.92 350.00 637.33 346.42 637.33 342.00 c
+637.33 114.00 l
+637.33 109.58 640.92 106.00 645.33 106.00 c
+h
+B
+Q
+q
+0.7059 0.3255 0.0353 rg
+638.33 346.00 276.67 4.00 re
+f
+Q
+BT
+/F2 13.50 Tf
+0.7059 0.3255 0.0353 rg
+655.33 318.00 Td
+(In-App Eval Tab & CLI) Tj
+ET
+q
+0.8863 0.9098 0.9412 RG
+0.75 w
+655.33 306.00 m 898.00 306.00 l S
+Q
+q
+0.7059 0.3255 0.0353 rg
+655.33 283.83 3.60 3.60 re
+f
+Q
+BT
+666.33 282.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(CLI runner: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Run "npm run eval" anytime to verify) Tj
+ET
+BT
+666.33 268.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(deterministic rules regression across all 20 cases.) Tj
+ET
+q
+0.7059 0.3255 0.0353 rg
+655.33 248.33 3.60 3.60 re
+f
+Q
+BT
+666.33 246.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Live UI dashboard: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Open the Eval tab to run the full) Tj
+ET
+BT
+666.33 233.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(20-case suite and filter by test group.) Tj
+ET
+q
+0.7059 0.3255 0.0353 rg
+655.33 212.83 3.60 3.60 re
+f
+Q
+BT
+666.33 211.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Live AI per case: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Click "Test with AI" on any row to) Tj
+ET
+BT
+666.33 197.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(benchmark real Gemini \(gemini-4-hydrogen\) output.) Tj
+ET
+q
+0.7059 0.3255 0.0353 rg
+655.33 177.33 3.60 3.60 re
+f
+Q
+BT
+666.33 175.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Transparent failures: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Any missed gap, vague term,) Tj
+ET
+BT
+666.33 162.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(or false Confirmed displays exact diagnostic details.) Tj
+ET
+q
+0.9373 0.9647 1.0000 rg
+0.7490 0.8588 0.9961 RG
+0.80 w
+50.00 56.00 m
+910.00 56.00 l
+913.31 56.00 916.00 58.69 916.00 62.00 c
+916.00 86.00 l
+916.00 89.31 913.31 92.00 910.00 92.00 c
+50.00 92.00 l
+46.69 92.00 44.00 89.31 44.00 86.00 c
+44.00 62.00 l
+44.00 58.69 46.69 56.00 50.00 56.00 c
+h
+B
+Q
+BT
+/F2 9.40 Tf
+0.1176 0.2275 0.5412 rg
+139.64 70.00 Td
+(Benchmark note: 100% / 0% metrics above reflect the deterministic rules engine \(20/20 passed\). Per-case live AI tests run on demand via POST /api/eval.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 8516 >>
+stream
+q
+0.9333 0.9490 0.9686 rg
+0.00 0.00 960.00 540.00 re
+f
+Q
+q
+0.0431 0.0902 0.1882 rg
+0.00 458.00 960.00 82.00 re
+f
+Q
+q
+0.1451 0.3882 0.9216 rg
+0.00 454.50 960.00 3.50 re
+f
+Q
+BT
+/F2 24.00 Tf
+1.0000 1.0000 1.0000 rg
+44.00 498.00 Td
+(Architecture, tech stack & safeguards) Tj
+ET
+BT
+/F1 11.50 Tf
+0.7961 0.8353 0.8824 rg
+44.00 475.00 Td
+(Hardened server-side file intake, strict validation, and zero client-side API keys.) Tj
+ET
+q
+0.7961 0.8353 0.8824 RG
+0.75 w
+44.00 38.00 m 916.00 38.00 l S
+Q
+BT
+/F1 9.50 Tf
+0.2784 0.3333 0.4118 rg
+44.00 20.00 Td
+(Pulse Code  |  BriefReady  |  Round 3: Evaluation, Intake & Sign-Off) Tj
+ET
+BT
+/F2 9.50 Tf
+0.0431 0.0902 0.1882 rg
+897.51 20.00 Td
+(4 / 5) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+52.00 108.00 m
+314.67 108.00 l
+319.08 108.00 322.67 111.58 322.67 116.00 c
+322.67 426.00 l
+322.67 430.42 319.08 434.00 314.67 434.00 c
+52.00 434.00 l
+47.58 434.00 44.00 430.42 44.00 426.00 c
+44.00 116.00 l
+44.00 111.58 47.58 108.00 52.00 108.00 c
+h
+B
+Q
+q
+0.1451 0.3882 0.9216 rg
+45.00 430.00 276.67 4.00 re
+f
+Q
+BT
+/F2 13.80 Tf
+0.1176 0.2275 0.5412 rg
+62.00 402.00 Td
+(Tech Stack & AI Pipeline) Tj
+ET
+q
+0.8863 0.9098 0.9412 RG
+0.75 w
+62.00 390.00 m 304.67 390.00 l S
+Q
+q
+0.1176 0.2275 0.5412 rg
+62.00 367.83 3.60 3.60 re
+f
+Q
+BT
+73.00 366.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Frontend: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(React 19, TypeScript, Vite, Tailwind CSS) Tj
+ET
+BT
+73.00 352.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(v4, Lucide icons, @media print stylesheet.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+62.00 332.33 3.60 3.60 re
+f
+Q
+BT
+73.00 330.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Backend: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Node.js 22 + Express \(server.ts\) serving) Tj
+ET
+BT
+73.00 317.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(/api/* and built dist/ assets.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+62.00 296.83 3.60 3.60 re
+f
+Q
+BT
+73.00 295.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(AI Model: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Gemini \(gemini-4-hydrogen\) via) Tj
+ET
+BT
+73.00 281.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(@google/genai SDK strictly server-side.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+62.00 261.33 3.60 3.60 re
+f
+Q
+BT
+73.00 259.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Multimodal OCR: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Extracts verbatim text from) Tj
+ET
+BT
+73.00 246.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(PNG/JPEG/WEBP screenshots and PDFs in) Tj
+ET
+BT
+73.00 232.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(/api/intake.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+62.00 212.33 3.60 3.60 re
+f
+Q
+BT
+73.00 210.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Strict JSON: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(responseSchema + Zod validation on) Tj
+ET
+BT
+73.00 197.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(every analyze and reply-diff response.) Tj
+ET
+q
+0.1176 0.2275 0.5412 rg
+62.00 176.83 3.60 3.60 re
+f
+Q
+BT
+73.00 175.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Explicit fallback: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Real error surfaced with manual) Tj
+ET
+BT
+73.00 161.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Rules-only option; never fakes AI output.) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+348.67 108.00 m
+611.33 108.00 l
+615.75 108.00 619.33 111.58 619.33 116.00 c
+619.33 426.00 l
+619.33 430.42 615.75 434.00 611.33 434.00 c
+348.67 434.00 l
+344.25 434.00 340.67 430.42 340.67 426.00 c
+340.67 116.00 l
+340.67 111.58 344.25 108.00 348.67 108.00 c
+h
+B
+Q
+q
+0.0157 0.4706 0.3412 rg
+341.67 430.00 276.67 4.00 re
+f
+Q
+BT
+/F2 13.80 Tf
+0.0157 0.4706 0.3412 rg
+358.67 402.00 Td
+(Shared Verification Modules) Tj
+ET
+q
+0.8863 0.9098 0.9412 RG
+0.75 w
+358.67 390.00 m 601.33 390.00 l S
+Q
+q
+0.0157 0.4706 0.3412 rg
+358.67 367.83 3.60 3.60 re
+f
+Q
+BT
+369.67 366.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(quoteLock.ts: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Shared exact/space-normalized span) Tj
+ET
+BT
+369.67 352.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(verifier enforcing Confirmed downgrades.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+358.67 332.33 3.60 3.60 re
+f
+Q
+BT
+369.67 330.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(threadParser.ts: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Parses WhatsApp, Slack, email,) Tj
+ET
+BT
+369.67 317.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(and transcript turns with byte offsets.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+358.67 296.83 3.60 3.60 re
+f
+Q
+BT
+369.67 295.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(contradictions.ts: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(6 deterministic conflict rules) Tj
+ET
+BT
+369.67 281.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(producing excerpts and severity levels.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+358.67 261.33 3.60 3.60 re
+f
+Q
+BT
+369.67 259.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(vagueTerms.ts: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Highlights subjective words with) Tj
+ET
+BT
+369.67 246.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(character offsets and suggested questions.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+358.67 225.83 3.60 3.60 re
+f
+Q
+BT
+369.67 224.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(evalCases.ts: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(20 labeled benchmark requests) Tj
+ET
+BT
+369.67 210.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(covering gaps, threads, attacks, and Quote Lock.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+358.67 190.33 3.60 3.60 re
+f
+Q
+BT
+369.67 188.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(evalRunner.ts: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Scores recall, Quote Lock accuracy,) Tj
+ET
+BT
+369.67 175.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(false-Confirmed rate, and latency.) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+645.33 108.00 m
+908.00 108.00 l
+912.42 108.00 916.00 111.58 916.00 116.00 c
+916.00 426.00 l
+916.00 430.42 912.42 434.00 908.00 434.00 c
+645.33 434.00 l
+640.92 434.00 637.33 430.42 637.33 426.00 c
+637.33 116.00 l
+637.33 111.58 640.92 108.00 645.33 108.00 c
+h
+B
+Q
+q
+0.6000 0.1059 0.1059 rg
+638.33 430.00 276.67 4.00 re
+f
+Q
+BT
+/F2 13.80 Tf
+0.6000 0.1059 0.1059 rg
+655.33 402.00 Td
+(Security & Responsible Design) Tj
+ET
+q
+0.8863 0.9098 0.9412 RG
+0.75 w
+655.33 390.00 m 898.00 390.00 l S
+Q
+q
+0.6000 0.1059 0.1059 rg
+655.33 367.83 3.60 3.60 re
+f
+Q
+BT
+666.33 366.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(File hardening: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(4 MB upload cap + server) Tj
+ET
+BT
+666.33 352.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(magic-byte checks for PNG, JPEG, WEBP, and PDF.) Tj
+ET
+q
+0.6000 0.1059 0.1059 rg
+655.33 332.33 3.60 3.60 re
+f
+Q
+BT
+666.33 330.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Split parsers: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(128 KB JSON cap for text routes; 8) Tj
+ET
+BT
+666.33 317.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(MB cap isolated to /api/intake only.) Tj
+ET
+q
+0.6000 0.1059 0.1059 rg
+655.33 296.83 3.60 3.60 re
+f
+Q
+BT
+666.33 295.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Rate limiting: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(30 req/min per-IP cap protects Gemini) Tj
+ET
+BT
+666.33 281.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(quota across all /api/* routes.) Tj
+ET
+q
+0.6000 0.1059 0.1059 rg
+655.33 261.33 3.60 3.60 re
+f
+Q
+BT
+666.33 259.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Local-only drafts: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(No server database or login;) Tj
+ET
+BT
+666.33 246.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(optional localStorage drafts stay in browser.) Tj
+ET
+q
+0.6000 0.1059 0.1059 rg
+655.33 225.83 3.60 3.60 re
+f
+Q
+BT
+666.33 224.00 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Prompt safety: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Client text framed strictly as) Tj
+ET
+BT
+666.33 210.50 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(untrusted data; API key lives in server env.) Tj
+ET
+q
+0.6000 0.1059 0.1059 rg
+655.33 190.33 3.60 3.60 re
+f
+Q
+BT
+666.33 188.50 Td
+/F2 9.70 Tf
+0.0431 0.0902 0.1882 rg
+(Safe rendering: ) Tj
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(Escaped React JSX only \(no raw) Tj
+ET
+BT
+666.33 175.00 Td
+/F1 9.70 Tf
+0.2000 0.2549 0.3333 rg
+(HTML injection\), nosniff & no-referrer headers.) Tj
+ET
+q
+0.9373 0.9647 1.0000 rg
+0.7490 0.8588 0.9961 RG
+0.80 w
+50.00 56.00 m
+910.00 56.00 l
+913.31 56.00 916.00 58.69 916.00 62.00 c
+916.00 86.00 l
+916.00 89.31 913.31 92.00 910.00 92.00 c
+50.00 92.00 l
+46.69 92.00 44.00 89.31 44.00 86.00 c
+44.00 62.00 l
+44.00 58.69 46.69 56.00 50.00 56.00 c
+h
+B
+Q
+BT
+/F2 9.80 Tf
+0.1176 0.2275 0.5412 rg
+228.87 70.00 Td
+(API routes:   GET /api/health   |   POST /api/intake   |   POST /api/analyze   |   POST /api/diff   |   POST /api/eval) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 6770 >>
+stream
+q
+0.9333 0.9490 0.9686 rg
+0.00 0.00 960.00 540.00 re
+f
+Q
+q
+0.0431 0.0902 0.1882 rg
+0.00 458.00 960.00 82.00 re
+f
+Q
+q
+0.1451 0.3882 0.9216 rg
+0.00 454.50 960.00 3.50 re
+f
+Q
+BT
+/F2 24.00 Tf
+1.0000 1.0000 1.0000 rg
+44.00 498.00 Td
+(Progress from Round 2, limits & disclosure) Tj
+ET
+BT
+/F1 11.50 Tf
+0.7961 0.8353 0.8824 rg
+44.00 475.00 Td
+(Transparent summary of completed Round 3 commitments, remaining boundaries, and AI usage.) Tj
+ET
+q
+0.7961 0.8353 0.8824 RG
+0.75 w
+44.00 38.00 m 916.00 38.00 l S
+Q
+BT
+/F1 9.50 Tf
+0.2784 0.3333 0.4118 rg
+44.00 20.00 Td
+(Pulse Code  |  BriefReady  |  Round 3: Evaluation, Intake & Sign-Off) Tj
+ET
+BT
+/F2 9.50 Tf
+0.0431 0.0902 0.1882 rg
+897.51 20.00 Td
+(5 / 5) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+52.00 158.00 m
+461.00 158.00 l
+465.42 158.00 469.00 161.58 469.00 166.00 c
+469.00 426.00 l
+469.00 430.42 465.42 434.00 461.00 434.00 c
+52.00 434.00 l
+47.58 434.00 44.00 430.42 44.00 426.00 c
+44.00 166.00 l
+44.00 161.58 47.58 158.00 52.00 158.00 c
+h
+B
+Q
+q
+0.0157 0.4706 0.3412 rg
+45.00 430.00 423.00 4.00 re
+f
+Q
+BT
+/F2 14.50 Tf
+0.0157 0.4706 0.3412 rg
+64.00 402.00 Td
+(Closed From Round 2 Plan) Tj
+ET
+q
+0.8863 0.9098 0.9412 RG
+0.75 w
+64.00 390.00 m 449.00 390.00 l S
+Q
+q
+0.0157 0.4706 0.3412 rg
+64.00 368.06 3.60 3.60 re
+f
+Q
+BT
+75.00 366.00 Td
+/F2 10.10 Tf
+0.0431 0.0902 0.1882 rg
+(Evaluation harness: ) Tj
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Shipped 20-case labeled test suite \(CLI + Eval tab\) with) Tj
+ET
+BT
+75.00 352.00 Td
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(100% rules recall and 0% false Confirmed.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+64.00 333.06 3.60 3.60 re
+f
+Q
+BT
+75.00 331.00 Td
+/F2 10.10 Tf
+0.0431 0.0902 0.1882 rg
+(Accuracy tuning: ) Tj
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Fixed simile false positives, asset/timestamp date confusion,) Tj
+ET
+BT
+75.00 317.00 Td
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(and contradiction blocker prompts.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+64.00 298.06 3.60 3.60 re
+f
+Q
+BT
+75.00 296.00 Td
+/F2 10.10 Tf
+0.0431 0.0902 0.1882 rg
+(Multi-source intake: ) Tj
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Added PNG/JPEG/WEBP OCR, PDF extraction, and local) Tj
+ET
+BT
+75.00 282.00 Td
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(.txt/.md import.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+64.00 263.06 3.60 3.60 re
+f
+Q
+BT
+75.00 261.00 Td
+/F2 10.10 Tf
+0.0431 0.0902 0.1882 rg
+(Chat attribution: ) Tj
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Preserved sender, timestamp, and message # across Quote) Tj
+ET
+BT
+75.00 247.00 Td
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Lock, UI, and exports.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+64.00 228.06 3.60 3.60 re
+f
+Q
+BT
+75.00 226.00 Td
+/F2 10.10 Tf
+0.0431 0.0902 0.1882 rg
+(Draft recovery: ) Tj
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Added browser-local localStorage persistence with Clear draft) Tj
+ET
+BT
+75.00 212.00 Td
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(control.) Tj
+ET
+q
+0.0157 0.4706 0.3412 rg
+64.00 193.06 3.60 3.60 re
+f
+Q
+BT
+75.00 191.00 Td
+/F2 10.10 Tf
+0.0431 0.0902 0.1882 rg
+(Client Sign-Off: ) Tj
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Added printable Q&A approval view that routes client answers) Tj
+ET
+BT
+75.00 177.00 Td
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(straight into Reply Diff.) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+499.00 158.00 m
+908.00 158.00 l
+912.42 158.00 916.00 161.58 916.00 166.00 c
+916.00 426.00 l
+916.00 430.42 912.42 434.00 908.00 434.00 c
+499.00 434.00 l
+494.58 434.00 491.00 430.42 491.00 426.00 c
+491.00 166.00 l
+491.00 161.58 494.58 158.00 499.00 158.00 c
+h
+B
+Q
+q
+0.7059 0.3255 0.0353 rg
+492.00 430.00 423.00 4.00 re
+f
+Q
+BT
+/F2 14.50 Tf
+0.7059 0.3255 0.0353 rg
+511.00 402.00 Td
+(Current Known Limits) Tj
+ET
+q
+0.8863 0.9098 0.9412 RG
+0.75 w
+511.00 390.00 m 896.00 390.00 l S
+Q
+q
+0.7059 0.3255 0.0353 rg
+511.00 368.06 3.60 3.60 re
+f
+Q
+BT
+522.00 366.00 Td
+/F2 10.10 Tf
+0.0431 0.0902 0.1882 rg
+(Browser-only drafts: ) Tj
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Drafts are saved per browser via localStorage \(no) Tj
+ET
+BT
+522.00 352.00 Td
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(cross-device cloud sync or accounts\).) Tj
+ET
+q
+0.7059 0.3255 0.0353 rg
+511.00 333.06 3.60 3.60 re
+f
+Q
+BT
+522.00 331.00 Td
+/F2 10.10 Tf
+0.0431 0.0902 0.1882 rg
+(Single-instance limits: ) Tj
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Per-IP rate-limit counters reset on server restart and are) Tj
+ET
+BT
+522.00 317.00 Td
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(not shared across replicas.) Tj
+ET
+q
+0.7059 0.3255 0.0353 rg
+511.00 298.06 3.60 3.60 re
+f
+Q
+BT
+522.00 296.00 Td
+/F2 10.10 Tf
+0.0431 0.0902 0.1882 rg
+(OCR / AI dependency: ) Tj
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Screenshot OCR and PDF reading require a valid) Tj
+ET
+BT
+522.00 282.00 Td
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(server-side GEMINI_API_KEY.) Tj
+ET
+q
+0.7059 0.3255 0.0353 rg
+511.00 263.06 3.60 3.60 re
+f
+Q
+BT
+522.00 261.00 Td
+/F2 10.10 Tf
+0.0431 0.0902 0.1882 rg
+(Strict Quote Lock: ) Tj
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Paraphrased or non-adjacent details stay Unclear/Missing until) Tj
+ET
+BT
+522.00 247.00 Td
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(quoted verbatim.) Tj
+ET
+q
+0.7059 0.3255 0.0353 rg
+511.00 228.06 3.60 3.60 re
+f
+Q
+BT
+522.00 226.00 Td
+/F2 10.10 Tf
+0.0431 0.0902 0.1882 rg
+(Human context check: ) Tj
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Exact quotes can still be misread in context - always) Tj
+ET
+BT
+522.00 212.00 Td
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(review before quoting or sending.) Tj
+ET
+q
+0.7059 0.3255 0.0353 rg
+511.00 193.06 3.60 3.60 re
+f
+Q
+BT
+522.00 191.00 Td
+/F2 10.10 Tf
+0.0431 0.0902 0.1882 rg
+(Live field testing: ) Tj
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(Real freelancer interviews and broader multi-language samples) Tj
+ET
+BT
+522.00 177.00 Td
+/F1 10.10 Tf
+0.2000 0.2549 0.3333 rg
+(remain the next validation step.) Tj
+ET
+q
+1.0000 1.0000 1.0000 rg
+0.7961 0.8353 0.8824 RG
+0.75 w
+52.00 56.00 m
+908.00 56.00 l
+912.42 56.00 916.00 59.58 916.00 64.00 c
+916.00 132.00 l
+916.00 136.42 912.42 140.00 908.00 140.00 c
+52.00 140.00 l
+47.58 140.00 44.00 136.42 44.00 132.00 c
+44.00 64.00 l
+44.00 59.58 47.58 56.00 52.00 56.00 c
+h
+B
+Q
+q
+0.0431 0.0902 0.1882 rg
+45.00 136.00 870.00 4.00 re
+f
+Q
+BT
+/F2 11.50 Tf
+0.0431 0.0902 0.1882 rg
+64.00 113.00 Td
+(AI Tools & Open-Source Disclosure) Tj
+ET
+BT
+/F1 9.80 Tf
+0.2784 0.3333 0.4118 rg
+64.00 92.00 Td
+(AI coding assistants \(Google AI Studio / Gemini\) assisted with building features, evaluation tests, and formatting this Round 3 PDF deck. The live BriefReady app calls Gemini) Tj
+ET
+BT
+/F1 9.80 Tf
+0.2784 0.3333 0.4118 rg
+64.00 77.50 Td
+(\(gemini-4-hydrogen\) via @google/genai strictly server-side alongside open-source libraries \(React, Vite, Express, Tailwind CSS, Zod, Lucide\). No API keys or secrets are stored in the) Tj
+ET
+BT
+/F1 9.80 Tf
+0.2784 0.3333 0.4118 rg
+64.00 63.00 Td
+(repository.) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 13 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R] /Count 5 >>
+endobj
+14 0 obj
+<< /Type /Catalog /Pages 13 0 R >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000001552 00000 n 
+0000001689 00000 n 
+0000010341 00000 n 
+0000010478 00000 n 
+0000021557 00000 n 
+0000021694 00000 n 
+0000030262 00000 n 
+0000030400 00000 n 
+0000037223 00000 n 
+0000037362 00000 n 
+0000037446 00000 n 
+trailer
+<< /Size 15 /Root 14 0 R >>
+startxref
+37497
+%%EOF

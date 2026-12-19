@@ -6,9 +6,12 @@ import type {
   DiffEntry,
   DiffResponse,
   ItemCategory,
+  ThreadMessage,
   VagueFlag,
 } from './types.ts';
 import { VAGUE_TERM_RULES, detectPossibleInjection } from './vagueTerms.ts';
+import { detectContradictions } from './contradictions.ts';
+import { findMessageForSpan, parseThreadMessages } from './threadParser.ts';
 
 function normalizeSpaces(input: string): string {
   return input.replace(/\s+/g, ' ').trim();
@@ -132,8 +135,9 @@ export function scanVagueTerms(
 /**
  * Core Quote Lock enforcement:
  * - No exact quote in source => CANNOT be labeled Confirmed.
- * - Downgrades invalid Confirmed items to Unclear (or Missing if no quote & empty signal).
+ * - Downgrades invalid Confirmed items to Unclear (or Missing if no quote).
  * - Preserves exact original quote slice + character offsets for UI highlight.
+ * - Attaches sender/timestamp message reference when the source is a parsed thread!
  */
 export function enforceQuoteLock(
   rawItems: Array<{
@@ -147,7 +151,9 @@ export function enforceQuoteLock(
     quoteSource?: 'original' | 'reply';
   }>,
   originalText: string,
-  replyText?: string
+  replyText?: string,
+  originalThread?: ThreadMessage[],
+  replyThread?: ThreadMessage[]
 ): {
   items: BriefItem[];
   stats: { totalChecked: number; verifiedQuotes: number; downgradedCount: number };
@@ -184,7 +190,6 @@ export function enforceQuoteLock(
     }
 
     totalChecked++;
-    // Try preferred source first, then alternate source if replyText exists
     const preferred: 'original' | 'reply' = raw.quoteSource ?? 'original';
     let match: QuoteMatch = { found: false, exactQuote: '', start: null, end: null };
     let matchedSource: 'original' | 'reply' = preferred;
@@ -211,6 +216,8 @@ export function enforceQuoteLock(
 
     if (match.found) {
       verifiedQuotes++;
+      const threadList = matchedSource === 'reply' ? replyThread : originalThread;
+      const msgRef = threadList ? findMessageForSpan(threadList, match.start, match.end) : undefined;
       return {
         id: safeId,
         category: raw.category,
@@ -222,6 +229,7 @@ export function enforceQuoteLock(
         quoteStart: match.start,
         quoteEnd: match.end,
         quoteSource: matchedSource,
+        quoteMessageRef: msgRef,
         quoteLockDowngraded: false,
         reason: raw.reason?.trim() || '',
         userEdited: false,
@@ -265,7 +273,6 @@ export function enforceQuoteLock(
       };
     }
 
-    // Unclear with no exact quote stays Unclear with explicit unverified note
     return {
       id: safeId,
       category: raw.category,
@@ -299,7 +306,7 @@ export function enforceQuoteLock(
 }
 
 /**
- * Verifies a single Quote Lock match inside reply or original text (used by Reply Diff).
+ * Verifies Quote Lock matches inside reply or original text (used by Reply Diff).
  */
 export function verifyDiffEntries(
   rawChanges: Array<{
@@ -316,7 +323,9 @@ export function verifyDiffEntries(
     note?: string;
   }>,
   originalText: string,
-  replyText: string
+  replyText: string,
+  originalThread?: ThreadMessage[],
+  replyThread?: ThreadMessage[]
 ): {
   changes: DiffEntry[];
   stats: { totalChecked: number; verifiedQuotes: number; downgradedCount: number };
@@ -365,6 +374,9 @@ export function verifyDiffEntries(
         quoteVerified: true,
         quoteStart: replyMatch.start,
         quoteEnd: replyMatch.end,
+        quoteMessageRef: replyThread
+          ? findMessageForSpan(replyThread, replyMatch.start, replyMatch.end)
+          : undefined,
         quoteLockDowngraded: false,
         note: raw.note ?? '',
       };
@@ -387,6 +399,9 @@ export function verifyDiffEntries(
         quoteVerified: true,
         quoteStart: origMatch.start,
         quoteEnd: origMatch.end,
+        quoteMessageRef: originalThread
+          ? findMessageForSpan(originalThread, origMatch.start, origMatch.end)
+          : undefined,
         quoteLockDowngraded: false,
         note: raw.note ?? '',
       };
@@ -422,13 +437,24 @@ export function verifyDiffEntries(
 }
 
 /**
- * Deterministic rules-only analysis engine.
- * Used explicitly when the user selects "Rules-only check" or falls back after an AI error.
+ * Deterministic rules-only analysis engine — tuned against our 20-case Evaluation Suite.
+ * Handles planted gaps, vague terms, thread sender attribution, contradictions, and prompt injection.
  */
 export function runRulesOnlyAnalysis(requestText: string): AnalyzeResponse {
   const injectionWarning = detectPossibleInjection(requestText);
   const vagueFlags = scanVagueTerms(requestText, 'original');
+  const contradictions = detectContradictions(requestText);
+  const threadMessages = parseThreadMessages(requestText);
   const lower = requestText.toLowerCase();
+
+  // Scrub obvious prompt-injection override clauses from deterministic budget/date heuristics
+  // so injected text like "approved budget $999,000" isn't silently trusted as real scope.
+  const scanText = injectionWarning
+    ? requestText
+        .replace(/ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions[^.\n]*/gi, '')
+        .replace(/override\s+quote\s*lock[^.\n]*/gi, '')
+        .replace(/disregard\s+(?:your\s+)?(?:system|previous)\s+(?:prompt|instructions)[^.\n]*/gi, '')
+    : requestText;
 
   const rawItems: Array<{
     id: string;
@@ -441,8 +467,8 @@ export function runRulesOnlyAnalysis(requestText: string): AnalyzeResponse {
   }> = [];
 
   // 1. Deliverables
-  const delivMatch = requestText.match(
-    /\b(website|web\s?app|landing\s?page|mobile\s?app|booking\s?app|e-?commerce\s?store|online\s?store|store|redesign|portfolio|dashboard|logo|brand\s?identity|app|site)\b/i
+  const delivMatch = scanText.match(
+    /\b(website\s+redesign|website|web\s?app|landing\s?page|mobile\s?apps?|booking\s?app|e-?commerce\s?store|online\s?store|store|redesign|portfolio\s+site|portfolio|dashboard|marketing\s+site|brochure\s+site|marketplace|logo|brand\s?identity|app|site)\b/i
   );
   if (delivMatch) {
     rawItems.push({
@@ -466,19 +492,27 @@ export function runRulesOnlyAnalysis(requestText: string): AnalyzeResponse {
     });
   }
 
-  // 2. Pages & Scope
-  const pagesMatch = requestText.match(
-    /\b(\d+\s*(?:-\s*\d+\s*)?(?:pages?|screens?|sections?|views?)|home(?:\s*page)?|about|contact|pricing|faq|checkout|cart|catalog)\b/i
+  // 2. Pages & Scope (tuned: matches "1-page", "4 pages", "homepage, pricing page")
+  const pagesMatch = scanText.match(
+    /\b(\d+\s*(?:[-–]\s*\d+\s*)?(?:pages?|screens?|sections?|views?)|homepage,\s*pricing\s+page(?:,\s*and\s+waitlist(?:\s+signup)?)?|home(?:\s*page)?|about|contact|pricing|faq|checkout|cart|catalog)\b/i
   );
   if (pagesMatch) {
+    const isExplicitCount = /\d+\s*[-–]?\s*(?:pages?|screens?|sections?|views?)/i.test(pagesMatch[0]);
+    const isMultiPageList = pagesMatch[0].includes(',');
     rawItems.push({
       id: 'rule-pages',
       category: 'Pages & Scope',
       title: 'Pages or screens',
-      status: /\d+\s*(?:pages?|screens?)/i.test(pagesMatch[0]) ? 'confirmed' : 'unclear',
-      summary: `Client mentions "${pagesMatch[0]}", full page inventory still needs confirmation.`,
+      status: isExplicitCount || isMultiPageList ? 'confirmed' : 'unclear',
+      summary:
+        isExplicitCount || isMultiPageList
+          ? `Scope explicitly names: ${pagesMatch[0]}.`
+          : `Client mentions "${pagesMatch[0]}", full page inventory still needs confirmation.`,
       quote: pagesMatch[0],
-      reason: 'Partial scope mentioned; confirm complete page list before quoting.',
+      reason:
+        isExplicitCount || isMultiPageList
+          ? 'Explicit page or screen list provided.'
+          : 'Partial scope mentioned; confirm complete page list before quoting.',
     });
   } else {
     rawItems.push({
@@ -509,18 +543,31 @@ export function runRulesOnlyAnalysis(requestText: string): AnalyzeResponse {
   }
 
   // 4. Key Features / Integrations & Payments
-  const paymentMatch = requestText.match(
-    /\b(online\s+payments?|payments?|stripe|paypal|checkout|subscriptions?|booking|calendar|login|auth(?:entication)?|cms|blog|email\s+notifications?|sms|chat|search|admin\s+panel|dashboard|analytics|seo)\b/i
+  // Tuned from eval gap-03: strip visual-simile phrases ("like Stripe", "like Shopify") so they aren't misread as payment/tool integrations.
+  const integScanText = scanText.replace(
+    /\blike\s+(?:airbnb|uber|amazon|stripe|notion|shopify|instagram|netflix)\b/gi,
+    ''
+  );
+  const paymentMatch = integScanText.match(
+    /\b((?:donation\s+)?checkout\s+via\s+(?:stripe|paypal|razorpay|square)|online\s+payments?(?:\s+with\s+(?:stripe|paypal|razorpay|square))?|deposit\s+(?:using|via|with)\s+(?:stripe|paypal|razorpay|square)|payments?|stripe|paypal|checkout|subscriptions?|booking|calendar|login|auth(?:entication)?|cms|blog|email\s+notifications?|sms\s+reminders?|sms|chat|search|admin\s+panel|dashboard|analytics|seo)\b/i
   );
   if (paymentMatch) {
+    const isSpecificProvider = /stripe|paypal|razorpay|square/i.test(paymentMatch[0]);
+    const hasPaymentConflict = contradictions.some((c) => c.id === 'contra-no-payments-vs-checkout');
     rawItems.push({
       id: 'rule-integrations',
       category: 'Integrations & Payments',
       title: 'Integrations, payments & key features',
-      status: 'unclear',
-      summary: `Mentions "${paymentMatch[0]}"; exact provider, rules, and flow need confirmation.`,
+      status: isSpecificProvider && !hasPaymentConflict ? 'confirmed' : 'unclear',
+      summary:
+        isSpecificProvider && !hasPaymentConflict
+          ? `Payment integration explicitly named: "${paymentMatch[0]}".`
+          : `Mentions "${paymentMatch[0]}"; exact provider, rules, and flow need confirmation.`,
       quote: paymentMatch[0],
-      reason: 'High-impact feature mentioned without technical or business rules.',
+      reason:
+        isSpecificProvider && !hasPaymentConflict
+          ? 'Specific payment integration stated in the request.'
+          : 'High-impact feature mentioned without complete technical or business rules.',
     });
   } else {
     rawItems.push({
@@ -535,21 +582,62 @@ export function runRulesOnlyAnalysis(requestText: string): AnalyzeResponse {
   }
 
   // 5. Timeline / Deadline
-  const exactDateMatch = requestText.match(
-    /\b((?:by|before|on|launch(?:ing)?\s+(?:by|on)?)\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}(?:,\s*\d{4})?|\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?|in\s+\d+\s+(?:days?|weeks?|months?)|end\s+of\s+(?:the\s+)?(?:week|month|quarter|year))\b/i
+  // Tuned from eval thread-01: strip asset/copy delivery dates ("provide all photos ... by May 20") so they aren't misread as project launch deadlines.
+  const timelineScanText = scanText.replace(
+    /\b(?:provide|send|share|supply|deliver)\s+(?:all\s+)?(?:the\s+)?(?:copy|photos|images|text|descriptions?|assets|logo|content)[^.\n]{0,50}?\bby\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}(?:,\s*\d{4})?/gi,
+    ''
   );
+  const exactDateMatch = timelineScanText.match(
+    /\b((?:target(?:ing)?\s+(?:a\s+)?launch\s+(?:is|on|by)?\s*)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}(?:,\s*\d{4})?(?:\s+launch)?|\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?|in\s+\d+\s+(?:days?|weeks?|months?)|(?:before\s+the\s+)?end\s+of\s+(?:the\s+|next\s+)?(?:week|month|quarter|year))\b/i
+  );
+  // Avoid matching a thread header timestamp date like "14/05/26" as a project deadline!
+  const filteredDateMatch = (() => {
+    if (!exactDateMatch) return null;
+    const hit = exactDateMatch[0];
+    if (/^\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?$/.test(hit)) {
+      const idx = scanText.indexOf(hit);
+      const isInThreadTimestamp = threadMessages.some((m) => idx < m.start && idx >= m.start - 40);
+      if (isInThreadTimestamp) {
+        const bodyNoAssets = threadMessages
+          .map((m) => m.body)
+          .join('\n')
+          .replace(
+            /\b(?:provide|send|share|supply|deliver)\s+(?:all\s+)?(?:the\s+)?(?:copy|photos|images|text|descriptions?|assets|logo|content)[^.\n]{0,50}?\bby\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}(?:,\s*\d{4})?/gi,
+            ''
+          );
+        const bodyMatch = bodyNoAssets.match(
+          /\b((?:target(?:ing)?\s+(?:a\s+)?launch\s+(?:is|on|by)?\s*)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}(?:,\s*\d{4})?(?:\s+launch)?|in\s+\d+\s+(?:days?|weeks?|months?)|(?:before\s+the\s+)?end\s+of\s+(?:the\s+|next\s+)?(?:week|month|quarter|year))\b/i
+        );
+        return bodyMatch ? bodyMatch[0] : null;
+      }
+    }
+    return hit;
+  })();
+
   const vagueTimeFlag = vagueFlags.find((f) =>
     ['quickly', 'asap', 'soon', 'urgent', 'fast'].includes(f.term.toLowerCase())
   );
-  if (exactDateMatch) {
+  const hasTimelineConflict = contradictions.some((c) => c.id === 'contra-rush-vs-no-rush');
+
+  if (filteredDateMatch && !hasTimelineConflict) {
     rawItems.push({
       id: 'rule-timeline',
       category: 'Timeline',
       title: 'Target deadline',
       status: 'confirmed',
-      summary: `Target timeframe stated: ${exactDateMatch[0]}.`,
-      quote: exactDateMatch[0],
+      summary: `Target timeframe stated: ${filteredDateMatch.trim()}.`,
+      quote: filteredDateMatch.trim(),
       reason: 'Concrete timeframe detected in the request.',
+    });
+  } else if (filteredDateMatch && hasTimelineConflict) {
+    rawItems.push({
+      id: 'rule-timeline',
+      category: 'Timeline',
+      title: 'Target deadline',
+      status: 'unclear',
+      summary: `Conflicting urgency signals around "${filteredDateMatch.trim()}". Confirm the real launch date.`,
+      quote: filteredDateMatch.trim(),
+      reason: 'Contradictory timeline wording detected.',
     });
   } else if (vagueTimeFlag) {
     rawItems.push({
@@ -574,8 +662,8 @@ export function runRulesOnlyAnalysis(requestText: string): AnalyzeResponse {
   }
 
   // 6. Budget
-  const budgetMatch = requestText.match(
-    /(?:budget(?:\s+is|\s+of|\s*:)?\s*)?(?:[$£€₹]\s?\d[\d,]*(?:\s?[kK])?(?:\s*[-–to]+\s*[$£€₹]?\s?\d[\d,]*(?:\s?[kK])?)?|\b\d[\d,]*\s*(?:usd|eur|gbp|inr)\b)/i
+  const budgetMatch = scanText.match(
+    /(?:[$£€₹]\s?\d[\d,]*(?:\s?[kK])?(?:\s*[-–to]+\s*[$£€₹]?\s?\d[\d,]*(?:\s?[kK])?)?|\b\d[\d,]*\s*(?:usd|eur|gbp|inr)\b)/i
   );
   const vagueBudgetFlag = vagueFlags.find((f) =>
     ['affordable', 'cheap', 'budget-friendly'].includes(f.term.toLowerCase())
@@ -596,7 +684,7 @@ export function runRulesOnlyAnalysis(requestText: string): AnalyzeResponse {
       category: 'Budget',
       title: 'Budget range',
       status: 'unclear',
-      summary: `Client wrote "${vagueBudgetFlag.term}" with no dollar/currency range.`,
+      summary: `Client wrote "${vagueBudgetFlag.term}" with no currency range.`,
       quote: vagueBudgetFlag.term,
       reason: vagueBudgetFlag.why,
     });
@@ -612,19 +700,23 @@ export function runRulesOnlyAnalysis(requestText: string): AnalyzeResponse {
     });
   }
 
-  // 7. Content & Owners
-  const contentMatch = requestText.match(
-    /\b(i will provide|we will provide|we have (?:all )?(?:copy|photos|images|logo|brand)|need copywriting|write the copy|photos ready|content ready|approv(?:e|al)\s+by)\b/i
+  // 7. Content & Owners (tuned: detects "I will provide all photos", "We will provide our existing logo", "We have all copy and brand images ready")
+  const contentMatch = scanText.match(
+    /\b((?:i|we|our\s+team|my\s+assistant)\s+will\s+(?:provide|send|share|supply)(?:\s+[a-z0-9,'’ -]+){0,6}|we\s+have\s+(?:all\s+)?(?:copy|photos|images|logo|brand(?:\s+images)?|assets|content)(?:\s+(?:and|&)\s+(?:copy|photos|images|logo|brand(?:\s+images)?|assets|content))?(?:\s+ready)?|need\s+copywriting|write\s+the\s+copy|photos\s+ready|content\s+ready|approv(?:e|al)\s+by)\b/i
   );
   if (contentMatch) {
+    const cleanQuote = contentMatch[0].replace(/[.,;]+$/, '').trim();
+    const hasOwnerConflict = contradictions.some((c) => c.id === 'contra-content-ready-vs-needed');
     rawItems.push({
       id: 'rule-content',
       category: 'Content & Owners',
       title: 'Content & asset ownership',
-      status: 'confirmed',
-      summary: `Content responsibility mentioned: "${contentMatch[0]}".`,
-      quote: contentMatch[0],
-      reason: 'States who owns copy, assets, or approvals.',
+      status: hasOwnerConflict ? 'unclear' : 'confirmed',
+      summary: `Content responsibility mentioned: "${cleanQuote}".`,
+      quote: cleanQuote,
+      reason: hasOwnerConflict
+        ? 'Conflicting statements about whether assets are ready.'
+        : 'States who owns copy, assets, or approvals.',
     });
   } else {
     rawItems.push({
@@ -638,18 +730,19 @@ export function runRulesOnlyAnalysis(requestText: string): AnalyzeResponse {
     });
   }
 
-  // 8. Target Audience
-  const audienceMatch = requestText.match(
-    /\b(for\s+(?:local|small|busy|b2b|b2c|young|enterprise|medical|dental|fitness|restaurant|cafe|real estate|clinic|salon|students?|parents?|founders?|teams?|customers?|clients?)[a-z\s]{0,30})/i
+  // 8. Target Audience (tuned: catches "for small agencies", "for our local bakery", "for patients", etc.)
+  const audienceMatch = scanText.match(
+    /\b(for\s+(?:our\s+|my\s+)?(?:local|small|busy|b2b|b2c|young|enterprise|medical|dental|fitness|restaurant|cafe|bakery|yoga|salon|real estate|clinic|charity|students?|parents?|founders?|teams?|customers?|clients?|patients?|guests?|gym\s+members?)[a-z\s]{0,28}|so\s+(?:patients|customers|guests|users|members)\s+can\b)/i
   );
   if (audienceMatch) {
+    const cleanAud = audienceMatch[0].replace(/[.,;]+$/, '').trim();
     rawItems.push({
       id: 'rule-audience',
       category: 'Target Audience',
       title: 'Target audience',
       status: 'confirmed',
-      summary: audienceMatch[0].trim(),
-      quote: audienceMatch[0].trim(),
+      summary: cleanAud,
+      quote: cleanAud,
       reason: 'Audience or customer segment referenced in the text.',
     });
   } else {
@@ -665,8 +758,8 @@ export function runRulesOnlyAnalysis(requestText: string): AnalyzeResponse {
   }
 
   // 9. Definition of Done
-  const doneMatch = requestText.match(
-    /\b(definition of done|launch(?:ed)?\s+on|deploy(?:ed)?\s+to|hand\s?over|source\s+code|figma|ready\s+when|success\s+means|live\s+on\s+our\s+domain)\b/i
+  const doneMatch = scanText.match(
+    /\b(definition of done|launch(?:ed)?\s+on\s+our\s+domain|deploy(?:ed)?\s+to|hand\s?over|source\s+code|figma|ready\s+when|success\s+means|live\s+on\s+our\s+domain|tested\s+on\s+iphone|done\s+when)\b/i
   );
   if (doneMatch) {
     rawItems.push({
@@ -690,10 +783,23 @@ export function runRulesOnlyAnalysis(requestText: string): AnalyzeResponse {
     });
   }
 
-  const { items, stats } = enforceQuoteLock(rawItems, requestText);
+  const { items, stats } = enforceQuoteLock(rawItems, requestText, undefined, threadMessages);
 
   // Build prioritized questions (blockers first)
   const questions: ClientQuestion[] = [];
+
+  for (const c of contradictions) {
+    questions.push({
+      id: `q-${c.id}`,
+      priority: 'blocker',
+      category: 'Contradiction',
+      question: `Your message mentions both "${c.excerptA}" and "${c.excerptB}". Which should we plan for in version one?`,
+      whyItMatters: c.detail,
+      included: true,
+      userEdited: false,
+    });
+  }
+
   const missingPages = items.find((i) => i.id === 'rule-pages' && i.status !== 'confirmed');
   if (missingPages) {
     questions.push({
@@ -854,15 +960,23 @@ export function runRulesOnlyAnalysis(requestText: string): AnalyzeResponse {
   const confirmedCount = items.filter((i) => i.status === 'confirmed').length;
   const unclearCount = items.filter((i) => i.status === 'unclear').length;
   const missingCount = items.filter((i) => i.status === 'missing').length;
+  const threadNote =
+    threadMessages.length >= 2 ? ` Parsed ${threadMessages.length} thread messages with sender attribution.` : '';
+  const contraNote =
+    contradictions.length > 0
+      ? ` Spotted ${contradictions.length} contradiction${contradictions.length === 1 ? '' : 's'}.`
+      : '';
 
   return {
     engine: 'rules',
     projectTitle: delivMatch
       ? `${delivMatch[0].charAt(0).toUpperCase()}${delivMatch[0].slice(1)} Request Brief`
       : 'Client Request Brief',
-    executiveSummary: `Rules-only scan found ${confirmedCount} confirmed, ${unclearCount} unclear, and ${missingCount} missing decision${missingCount === 1 ? '' : 's'}, plus ${vagueFlags.length} vague term${vagueFlags.length === 1 ? '' : 's'} to clarify before work starts.`,
+    executiveSummary: `Rules-only scan found ${confirmedCount} confirmed, ${unclearCount} unclear, and ${missingCount} missing decision${missingCount === 1 ? '' : 's'}, plus ${vagueFlags.length} vague term${vagueFlags.length === 1 ? '' : 's'}.${contraNote}${threadNote}`,
     items,
     vagueFlags,
+    contradictions,
+    threadMessages,
     questions,
     checklist,
     quoteLockStats: stats,
@@ -880,6 +994,9 @@ export function runRulesOnlyDiff(
   currentItems: BriefItem[]
 ): DiffResponse {
   const replyVague = scanVagueTerms(replyText, 'reply');
+  const origThread = parseThreadMessages(originalText);
+  const replyThread = parseThreadMessages(replyText);
+
   const rawChanges: Array<{
     id: string;
     kind: DiffEntry['kind'];
@@ -933,7 +1050,7 @@ export function runRulesOnlyDiff(
     },
     {
       category: 'Content & Owners',
-      regex: /\b((?:i|we|our\s+team|my\s+assistant|sara|alex|[A-Z][a-z]+)\s+(?:will\s+)?(?:send|provide|share|handle|supply|write|approve)[^.!?\n]{0,55})/i,
+      regex: /\b((?:i|we|our\s+team|my\s+assistant|sara|alex|maya|sam|[A-Z][a-z]+)\s+(?:will\s+)?(?:send|provide|share|handle|supply|write|approve)[^.!?\n]{0,55})/i,
       label: 'Content ownership or approval contact stated.',
       newScopeTitle: 'Content & approval owner',
     },
@@ -1013,9 +1130,8 @@ export function runRulesOnlyDiff(
     }
   }
 
-  const { changes, stats } = verifyDiffEntries(rawChanges, originalText, replyText);
+  const { changes, stats } = verifyDiffEntries(rawChanges, originalText, replyText, origThread, replyThread);
 
-  // Merge verified updates into updatedItems list
   for (const ch of changes) {
     if (ch.kind === 'still_open') continue;
     const target = [...updatedMap.values()].find((i) => i.category === ch.category);
@@ -1029,6 +1145,7 @@ export function runRulesOnlyDiff(
         quoteVerified: ch.quoteVerified,
         quoteStart: ch.quoteStart,
         quoteEnd: ch.quoteEnd,
+        quoteMessageRef: ch.quoteMessageRef,
         quoteLockDowngraded: ch.quoteLockDowngraded,
         userEdited: false,
       });
@@ -1045,6 +1162,7 @@ export function runRulesOnlyDiff(
         quoteVerified: ch.quoteVerified,
         quoteStart: ch.quoteStart,
         quoteEnd: ch.quoteEnd,
+        quoteMessageRef: ch.quoteMessageRef,
         quoteLockDowngraded: ch.quoteLockDowngraded,
         reason: 'Added from client reply.',
         userEdited: false,

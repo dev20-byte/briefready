@@ -261,12 +261,21 @@ export function ReplyDiffView({
                           <div className="text-[15px] font-semibold text-[#0F1B2D]">{ch.title}</div>
                           <p className="text-[14px] leading-relaxed text-slate-700">{ch.newSummary}</p>
                           {ch.quoteVerified && ch.quote && (
-                            <div className="flex items-start gap-1.5 pt-0.5 text-[13px] text-slate-600">
-                              <Quote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
-                              <span className="italic text-[#0F1B2D]/85">“{ch.quote}”</span>
-                              <span className="text-[12px] text-slate-400 shrink-0">
-                                from {ch.quoteSource}
-                              </span>
+                            <div className="space-y-0.5 pt-0.5">
+                              <div className="flex items-start gap-1.5 text-[13px] text-slate-600">
+                                <Quote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                                <span className="italic text-[#0F1B2D]/85">“{ch.quote}”</span>
+                                <span className="text-[12px] text-slate-400 shrink-0">
+                                  from {ch.quoteSource}
+                                </span>
+                              </div>
+                              {ch.quoteMessageRef && (
+                                <div className="pl-5 text-[11.5px] text-slate-500 tabular-nums">
+                                  {ch.quoteMessageRef.sender}
+                                  {ch.quoteMessageRef.timestamp ? ` · ${ch.quoteMessageRef.timestamp}` : ''}
+                                  {' · '}Msg #{ch.quoteMessageRef.messageIndex}
+                                </div>
+                              )}
                             </div>
                           )}
                           {ch.quoteLockDowngraded && (

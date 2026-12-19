@@ -59,3 +59,29 @@
 .workbench-scroll::-webkit-scrollbar-thumb:hover {
   background-color: #64748b;
 }
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0b1730 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+

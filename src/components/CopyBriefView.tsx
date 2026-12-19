@@ -3,6 +3,7 @@ import { Check, Copy, Download } from 'lucide-react';
 import type {
   BriefItem,
   ClientQuestion,
+  ContradictionFlag,
   DeliverableCheck,
   VagueFlag,
 } from '../shared/types.ts';
@@ -18,6 +19,7 @@ interface CopyBriefViewProps {
   executiveSummary: string;
   items: BriefItem[];
   vagueFlags: VagueFlag[];
+  contradictions: ContradictionFlag[];
   checklist: DeliverableCheck[];
   questions: ClientQuestion[];
 }
@@ -27,6 +29,7 @@ export function CopyBriefView({
   executiveSummary,
   items,
   vagueFlags,
+  contradictions,
   checklist,
   questions,
 }: CopyBriefViewProps) {
@@ -51,12 +54,13 @@ export function CopyBriefView({
       executiveSummary,
       items,
       vagueFlags,
+      contradictions,
       checklist,
       questions,
       sections,
     };
     return format === 'markdown' ? formatBriefMarkdown(payload) : formatBriefPlainText(payload);
-  }, [format, projectTitle, executiveSummary, items, vagueFlags, checklist, questions, sections]);
+  }, [format, projectTitle, executiveSummary, items, vagueFlags, contradictions, checklist, questions, sections]);
 
   if (items.length === 0) {
     return (

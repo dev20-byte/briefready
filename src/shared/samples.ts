@@ -16,6 +16,17 @@ export const SAMPLE_REQUESTS: SampleRequest[] = [
       'We need 5 pages: Home, Services, About, Pricing, and Contact. Oh and please include online payments with Stripe for consultation bookings. Budget is $3,500–$4,500 and we want to launch by May 15. I will send the copy and photos next Monday.',
   },
   {
+    id: 'whatsapp-thread',
+    label: 'WhatsApp thread',
+    summary: 'Multi-speaker chat with sender attribution',
+    requestText: `[14/05/26, 09:42 AM] Elena: Hey! We need a modern website redesign for our yoga studio quickly.
+[14/05/26, 09:45 AM] Builder: How many pages do you need and what budget works?
+[14/05/26, 09:50 AM] Elena: 4 pages (Home, Classes, Pricing, Contact) and budget is $2,800.
+[14/05/26, 09:54 AM] Marcus: I will provide all photos and class descriptions by May 20.`,
+    sampleReply: `[15/05/26, 10:10 AM] Elena: Target launch is June 10.
+[15/05/26, 10:12 AM] Elena: Also let's add online payments with Stripe for class passes.`,
+  },
+  {
     id: 'booking-app',
     label: 'Dental booking',
     summary: 'Partial brief with vague terms',

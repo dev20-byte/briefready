@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Check,
   Copy,
   FileText,
   Loader2,
+  MessageSquare,
+  RotateCcw,
   ShieldAlert,
 } from 'lucide-react';
 import {
@@ -12,10 +14,12 @@ import {
   type BriefItem,
   type BriefStatus,
   type ClientQuestion,
+  type ContradictionFlag,
   type DeliverableCheck,
   type DiffResponse,
   type ItemCategory,
   type QuestionPriority,
+  type ThreadMessage,
   type VagueFlag,
 } from './shared/types.ts';
 import { findExactQuote, runRulesOnlyAnalysis } from './shared/quoteLock.ts';
@@ -26,13 +30,87 @@ import { QuestionsPanel } from './components/QuestionsPanel.tsx';
 import { ChecklistPanel } from './components/ChecklistPanel.tsx';
 import { ReplyDiffView } from './components/ReplyDiffView.tsx';
 import { CopyBriefView } from './components/CopyBriefView.tsx';
+import { MultiSourceIntake } from './components/MultiSourceIntake.tsx';
+import { EvalHarnessView } from './components/EvalHarnessView.tsx';
+import { ClientSignOffView } from './components/ClientSignOffView.tsx';
 import { formatBriefMarkdown } from './utils/formatBrief.ts';
 
-type TopView = 'review' | 'diff' | 'export';
+type TopView = 'review' | 'diff' | 'signoff' | 'eval' | 'export';
 type RightTab = 'items' | 'questions' | 'checklist' | 'draft';
+
+const DRAFT_STORAGE_KEY = 'briefready:draft:v1';
+
+interface SavedDraft {
+  activeSampleId: string | null;
+  requestText: string;
+  analyzedText: string;
+  engine: 'ai' | 'rules';
+  projectTitle: string;
+  executiveSummary: string;
+  summaryEdited: boolean;
+  items: BriefItem[];
+  vagueFlags: VagueFlag[];
+  contradictions: ContradictionFlag[];
+  threadMessages: ThreadMessage[];
+  questions: ClientQuestion[];
+  checklist: DeliverableCheck[];
+  quoteLockStats: {
+    totalChecked: number;
+    verifiedQuotes: number;
+    downgradedCount: number;
+  };
+  injectionWarning: boolean;
+  replyText: string;
+  appliedReplyText: string;
+  savedAt: string;
+}
+
+function loadSavedDraft(): SavedDraft | null {
+  try {
+    const raw = window.localStorage.getItem(DRAFT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SavedDraft>;
+    if (
+      typeof parsed.requestText !== 'string' ||
+      typeof parsed.analyzedText !== 'string' ||
+      !Array.isArray(parsed.items) ||
+      !Array.isArray(parsed.questions) ||
+      !Array.isArray(parsed.checklist)
+    ) {
+      return null;
+    }
+    return {
+      activeSampleId: typeof parsed.activeSampleId === 'string' ? parsed.activeSampleId : null,
+      requestText: parsed.requestText,
+      analyzedText: parsed.analyzedText,
+      engine: parsed.engine === 'ai' ? 'ai' : 'rules',
+      projectTitle: typeof parsed.projectTitle === 'string' ? parsed.projectTitle : 'Untitled Project Brief',
+      executiveSummary: typeof parsed.executiveSummary === 'string' ? parsed.executiveSummary : '',
+      summaryEdited: Boolean(parsed.summaryEdited),
+      items: parsed.items,
+      vagueFlags: Array.isArray(parsed.vagueFlags) ? parsed.vagueFlags : [],
+      contradictions: Array.isArray(parsed.contradictions) ? parsed.contradictions : [],
+      threadMessages: Array.isArray(parsed.threadMessages) ? parsed.threadMessages : [],
+      questions: parsed.questions,
+      checklist: parsed.checklist,
+      quoteLockStats: parsed.quoteLockStats ?? {
+        totalChecked: 0,
+        verifiedQuotes: 0,
+        downgradedCount: 0,
+      },
+      injectionWarning: Boolean(parsed.injectionWarning),
+      replyText: typeof parsed.replyText === 'string' ? parsed.replyText : '',
+      appliedReplyText: typeof parsed.appliedReplyText === 'string' ? parsed.appliedReplyText : '',
+      savedAt: typeof parsed.savedAt === 'string' ? parsed.savedAt : new Date().toISOString(),
+    };
+  } catch {
+    return null;
+  }
+}
 
 export default function App() {
   const initialSample = SAMPLE_REQUESTS[0];
+  const initialDraft = useMemo(() => loadSavedDraft(), []);
   const initialAnalysis = useMemo(
     () => runRulesOnlyAnalysis(initialSample.requestText),
     [initialSample.requestText]
@@ -40,23 +118,53 @@ export default function App() {
 
   const [topView, setTopView] = useState<TopView>('review');
   const [rightTab, setRightTab] = useState<RightTab>('items');
-  const [sourceMode, setSourceMode] = useState<'highlight' | 'edit'>('highlight');
+  const [sourceMode, setSourceMode] = useState<'highlight' | 'edit'>(
+    initialDraft && !initialDraft.analyzedText ? 'edit' : 'highlight'
+  );
 
-  const [activeSampleId, setActiveSampleId] = useState<string | null>(initialSample.id);
-  const [requestText, setRequestText] = useState<string>(initialSample.requestText);
-  const [analyzedText, setAnalyzedText] = useState<string>(initialSample.requestText);
+  const [activeSampleId, setActiveSampleId] = useState<string | null>(
+    initialDraft ? initialDraft.activeSampleId : initialSample.id
+  );
+  const [requestText, setRequestText] = useState<string>(
+    initialDraft ? initialDraft.requestText : initialSample.requestText
+  );
+  const [analyzedText, setAnalyzedText] = useState<string>(
+    initialDraft ? initialDraft.analyzedText : initialSample.requestText
+  );
 
-  const [engine, setEngine] = useState<'ai' | 'rules'>('rules');
-  const [projectTitle, setProjectTitle] = useState<string>(initialAnalysis.projectTitle);
-  const [executiveSummary, setExecutiveSummary] = useState<string>(initialAnalysis.executiveSummary);
-  const [summaryEdited, setSummaryEdited] = useState(false);
+  const [engine, setEngine] = useState<'ai' | 'rules'>(initialDraft?.engine ?? 'rules');
+  const [projectTitle, setProjectTitle] = useState<string>(
+    initialDraft ? initialDraft.projectTitle : initialAnalysis.projectTitle
+  );
+  const [executiveSummary, setExecutiveSummary] = useState<string>(
+    initialDraft ? initialDraft.executiveSummary : initialAnalysis.executiveSummary
+  );
+  const [summaryEdited, setSummaryEdited] = useState(initialDraft?.summaryEdited ?? false);
 
-  const [items, setItems] = useState<BriefItem[]>(initialAnalysis.items);
-  const [vagueFlags, setVagueFlags] = useState<VagueFlag[]>(initialAnalysis.vagueFlags);
-  const [questions, setQuestions] = useState<ClientQuestion[]>(initialAnalysis.questions);
-  const [checklist, setChecklist] = useState<DeliverableCheck[]>(initialAnalysis.checklist);
-  const [quoteLockStats, setQuoteLockStats] = useState(initialAnalysis.quoteLockStats);
-  const [injectionWarning, setInjectionWarning] = useState(initialAnalysis.injectionWarning);
+  const [items, setItems] = useState<BriefItem[]>(
+    initialDraft ? initialDraft.items : initialAnalysis.items
+  );
+  const [vagueFlags, setVagueFlags] = useState<VagueFlag[]>(
+    initialDraft ? initialDraft.vagueFlags : initialAnalysis.vagueFlags
+  );
+  const [contradictions, setContradictions] = useState<ContradictionFlag[]>(
+    initialDraft ? initialDraft.contradictions : initialAnalysis.contradictions
+  );
+  const [threadMessages, setThreadMessages] = useState<ThreadMessage[]>(
+    initialDraft ? initialDraft.threadMessages : initialAnalysis.threadMessages
+  );
+  const [questions, setQuestions] = useState<ClientQuestion[]>(
+    initialDraft ? initialDraft.questions : initialAnalysis.questions
+  );
+  const [checklist, setChecklist] = useState<DeliverableCheck[]>(
+    initialDraft ? initialDraft.checklist : initialAnalysis.checklist
+  );
+  const [quoteLockStats, setQuoteLockStats] = useState(
+    initialDraft ? initialDraft.quoteLockStats : initialAnalysis.quoteLockStats
+  );
+  const [injectionWarning, setInjectionWarning] = useState(
+    initialDraft ? initialDraft.injectionWarning : initialAnalysis.injectionWarning
+  );
 
   const [activeItemId, setActiveItemId] = useState<string | null>(null);
   const [activeFlagId, setActiveFlagId] = useState<string | null>(null);
@@ -68,7 +176,7 @@ export default function App() {
   } | null>(null);
 
   // Stretch feature state: Reply Diff
-  const [replyText, setReplyText] = useState<string>('');
+  const [replyText, setReplyText] = useState<string>(initialDraft?.replyText ?? '');
   const [diffResult, setDiffResult] = useState<DiffResponse | null>(null);
   const [isDiffing, setIsDiffing] = useState(false);
   const [diffError, setDiffError] = useState<{
@@ -76,9 +184,66 @@ export default function App() {
     canFallbackToRules?: boolean;
   } | null>(null);
   const [diffApplied, setDiffApplied] = useState(false);
-  const [appliedReplyText, setAppliedReplyText] = useState<string>('');
+  const [appliedReplyText, setAppliedReplyText] = useState<string>(
+    initialDraft?.appliedReplyText ?? ''
+  );
 
   const [draftCopied, setDraftCopied] = useState(false);
+  const [draftSavedAt, setDraftSavedAt] = useState<string | null>(initialDraft?.savedAt ?? null);
+  const [draftEnabled, setDraftEnabled] = useState(true);
+
+  useEffect(() => {
+    if (!draftEnabled) return;
+    const timer = window.setTimeout(() => {
+      try {
+        const savedAt = new Date().toISOString();
+        const payload: SavedDraft = {
+          activeSampleId,
+          requestText,
+          analyzedText,
+          engine,
+          projectTitle,
+          executiveSummary,
+          summaryEdited,
+          items,
+          vagueFlags,
+          contradictions,
+          threadMessages,
+          questions,
+          checklist,
+          quoteLockStats,
+          injectionWarning,
+          replyText,
+          appliedReplyText,
+          savedAt,
+        };
+        window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
+        setDraftSavedAt(savedAt);
+      } catch {
+        // Storage full or unavailable
+      }
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [
+    draftEnabled,
+    activeSampleId,
+    requestText,
+    analyzedText,
+    engine,
+    projectTitle,
+    executiveSummary,
+    summaryEdited,
+    items,
+    vagueFlags,
+    contradictions,
+    threadMessages,
+    questions,
+    checklist,
+    quoteLockStats,
+    injectionWarning,
+    replyText,
+    appliedReplyText,
+  ]);
 
   const activeSample = SAMPLE_REQUESTS.find((s) => s.id === activeSampleId) ?? null;
 
@@ -102,6 +267,7 @@ export default function App() {
         executiveSummary,
         items,
         vagueFlags,
+        contradictions,
         checklist,
         questions,
         sections: {
@@ -114,7 +280,7 @@ export default function App() {
           questions: true,
         },
       }),
-    [projectTitle, executiveSummary, items, vagueFlags, checklist, questions]
+    [projectTitle, executiveSummary, items, vagueFlags, contradictions, checklist, questions]
   );
 
   function applyAnalysis(data: AnalyzeResponse, sourceText: string) {
@@ -125,6 +291,8 @@ export default function App() {
     setSummaryEdited(false);
     setItems(data.items);
     setVagueFlags(data.vagueFlags);
+    setContradictions(data.contradictions ?? []);
+    setThreadMessages(data.threadMessages ?? []);
     setQuestions(data.questions);
     setChecklist(data.checklist);
     setQuoteLockStats(data.quoteLockStats);
@@ -201,6 +369,8 @@ export default function App() {
     setSourceMode('edit');
     setItems([]);
     setVagueFlags([]);
+    setContradictions([]);
+    setThreadMessages([]);
     setQuestions([]);
     setChecklist([]);
     setProjectTitle('Untitled Project Brief');
@@ -208,6 +378,24 @@ export default function App() {
     setSummaryEdited(false);
     setInjectionWarning(false);
     setQuoteLockStats({ totalChecked: 0, verifiedQuotes: 0, downgradedCount: 0 });
+  }
+
+  function handleClearSavedDraft() {
+    setDraftEnabled(false);
+    try {
+      window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    setDraftSavedAt(null);
+    const sample = SAMPLE_REQUESTS[0];
+    setActiveSampleId(sample.id);
+    setRequestText(sample.requestText);
+    setReplyText('');
+    setAnalyzeError(null);
+    setDiffError(null);
+    applyAnalysis(runRulesOnlyAnalysis(sample.requestText), sample.requestText);
+    window.setTimeout(() => setDraftEnabled(true), 0);
   }
 
   function handleUpdateItem(itemId: string, patch: Partial<BriefItem>) {
@@ -380,8 +568,8 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#EEF2F7] text-[#0B1730] flex flex-col">
       {/* Strict 3-zone Top Bar Contract — Executive Navy */}
-      <header className="sticky top-0 z-30 border-b border-[#1E3A8A]/40 bg-[#0B1730] text-white">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8 h-16">
+      <header className="no-print sticky top-0 z-30 border-b border-[#1E3A8A]/40 bg-[#0B1730] text-white">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8 h-16">
           {/* Zone 1: Single wordmark */}
           <button
             type="button"
@@ -392,11 +580,13 @@ export default function App() {
           </button>
 
           {/* Zone 2: Concise single-line nav links */}
-          <nav className="flex items-center gap-6 sm:gap-8 text-[14px] font-medium">
+          <nav className="flex items-center gap-5 sm:gap-7 text-[14px] font-medium overflow-x-auto">
             {(
               [
                 ['review', 'Review'],
                 ['diff', 'Reply Diff'],
+                ['signoff', 'Sign-Off'],
+                ['eval', 'Eval'],
                 ['export', 'Copy Brief'],
               ] as const
             ).map(([view, label]) => {
@@ -541,8 +731,20 @@ export default function App() {
                       </div>
                     )}
 
+                    {/* Multi-source file intake (TXT/MD local, PNG/JPEG/WEBP/PDF via /api/intake) */}
+                    <MultiSourceIntake
+                      disabled={isAnalyzing}
+                      onLoaded={({ text, threadMessages: parsedMsgs }) => {
+                        setActiveSampleId(null);
+                        setRequestText(text);
+                        setThreadMessages(parsedMsgs);
+                        setAnalyzeError(null);
+                        setSourceMode('edit');
+                      }}
+                    />
+
                     {/* Primary Analyze action bar */}
-                    <div className="flex flex-wrap items-center gap-2.5 pt-1 border-t border-slate-100">
+                    <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-100">
                       <button
                         type="button"
                         disabled={isAnalyzing || requestText.trim().length < 5}
@@ -567,6 +769,22 @@ export default function App() {
                       </button>
                     </div>
 
+                    {draftSavedAt && (
+                      <div className="flex items-center justify-between text-[11.5px] text-slate-500 pt-1">
+                        <span className="tabular-nums">
+                          Draft saved locally · {new Date(draftSavedAt).toLocaleTimeString()}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleClearSavedDraft}
+                          className="inline-flex items-center gap-1 text-slate-500 hover:text-[#991B1B] cursor-pointer"
+                        >
+                          <RotateCcw className="h-3 w-3" />
+                          Clear draft
+                        </button>
+                      </div>
+                    )}
+
                     {analyzeError && (
                       <div className="rounded-lg border border-[#DC2626]/30 bg-[#FEF2F2] p-3.5 text-[13px] text-[#991B1B] space-y-2">
                         <div className="flex items-start gap-2">
@@ -586,6 +804,39 @@ export default function App() {
                     )}
                   </div>
                 </div>
+
+                {/* Parsed chat thread attribution card */}
+                {threadMessages.length >= 2 && (
+                  <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                    <div className="flex items-baseline justify-between border-b border-slate-200 bg-[#F8FAFC] px-5 py-3">
+                      <h2 className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0B1730]">
+                        <MessageSquare className="h-3.5 w-3.5 text-[#1E3A8A]" />
+                        Parsed thread
+                      </h2>
+                      <span className="text-[12px] text-slate-500 tabular-nums">
+                        {threadMessages.length} messages
+                      </span>
+                    </div>
+                    <div className="divide-y divide-slate-100 max-h-56 overflow-y-auto workbench-scroll px-5">
+                      {threadMessages.map((msg) => (
+                        <div key={msg.id} className="py-2.5 space-y-0.5 text-[12.5px]">
+                          <div className="flex flex-wrap items-center gap-1.5 text-slate-500 tabular-nums">
+                            <span className="font-semibold text-[#0B1730]">{msg.sender}</span>
+                            {msg.timestamp && (
+                              <>
+                                <span className="text-slate-300">·</span>
+                                <span>{msg.timestamp}</span>
+                              </>
+                            )}
+                            <span className="text-slate-300">·</span>
+                            <span>Msg #{msg.index}</span>
+                          </div>
+                          <p className="text-slate-700 leading-snug">{msg.body}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* Vague terms index directly underneath source text */}
                 {vagueFlags.filter((f) => f.source === 'original').length > 0 && (
@@ -701,6 +952,14 @@ export default function App() {
                               <span className="text-[#FCA5A5] font-medium tabular-nums">
                                 {liveStats.missing} Missing
                               </span>
+                              {contradictions.length > 0 && (
+                                <>
+                                  <span className="text-white/30" aria-hidden="true">·</span>
+                                  <span className="text-[#FDA4AF] font-semibold tabular-nums">
+                                    {contradictions.length} conflict{contradictions.length === 1 ? '' : 's'}
+                                  </span>
+                                </>
+                              )}
                               {liveStats.edited > 0 && (
                                 <>
                                   <span className="text-white/30" aria-hidden="true">·</span>
@@ -762,7 +1021,39 @@ export default function App() {
                         </div>
                       </div>
 
-                      <div className="p-6">
+                      <div className="p-6 space-y-5">
+                        {contradictions.length > 0 && (
+                          <div className="rounded-lg border border-[#FCA5A5] bg-[#FEF2F2] p-4 space-y-2.5">
+                            <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#991B1B]">
+                              <span className="inline-flex items-center gap-1.5">
+                                <AlertTriangle className="h-4 w-4 shrink-0" />
+                                Contradiction{contradictions.length === 1 ? '' : 's'} spotted
+                              </span>
+                              <span className="text-[12px] font-medium tabular-nums">
+                                {contradictions.length} flagged
+                              </span>
+                            </div>
+                            <div className="space-y-2">
+                              {contradictions.map((c) => (
+                                <div key={c.id} className="text-[13px] text-[#7F1D1D] space-y-0.5">
+                                  <div className="font-semibold">
+                                    {c.title}{' '}
+                                    <span className="text-[11px] font-medium uppercase tracking-wide text-[#991B1B]">
+                                      · {c.severity}
+                                    </span>
+                                  </div>
+                                  <p className="text-[#991B1B] leading-snug">{c.detail}</p>
+                                  {(c.excerptA || c.excerptB) && (
+                                    <p className="text-[12px] text-[#7F1D1D]/90 italic">
+                                      “{c.excerptA}” vs “{c.excerptB}”
+                                    </p>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
                         {rightTab === 'items' && (
                           <ScopeItemsPanel
                             items={items}
@@ -934,26 +1225,54 @@ export default function App() {
           />
         )}
 
+        {topView === 'signoff' && (
+          <ClientSignOffView
+            projectTitle={projectTitle}
+            executiveSummary={executiveSummary}
+            items={items}
+            questions={questions}
+            contradictions={contradictions}
+            onSendToDiff={(formatted) => {
+              setReplyText(formatted);
+              setDiffApplied(false);
+              setDiffResult(null);
+              setTopView('diff');
+            }}
+          />
+        )}
+
+        {topView === 'eval' && <EvalHarnessView />}
+
         {topView === 'export' && (
           <CopyBriefView
             projectTitle={projectTitle}
             executiveSummary={executiveSummary}
             items={items}
             vagueFlags={vagueFlags}
+            contradictions={contradictions}
             checklist={checklist}
             questions={questions}
           />
         )}
       </main>
 
-      <footer className="border-t border-[#1E3A8A]/40 bg-[#0B1730] mt-10">
+      <footer className="no-print border-t border-[#1E3A8A]/40 bg-[#0B1730] mt-10">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-4 text-[12px] text-[#94A3B8]">
           <span>
             <span className="font-semibold text-white">BriefReady</span> by Pulse Code · The AI proposes. Quote Lock checks. You decide.
           </span>
-          <span>
-            Quotes can still be misread in context — verify before quoting or sending.
-          </span>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="/BriefReady_Round3_PulseCode.pdf"
+              download="BriefReady_Round3_PulseCode.pdf"
+              className="text-[#93C5FD] hover:text-white underline underline-offset-2 whitespace-nowrap shrink-0"
+            >
+              Download Round 3 PDF
+            </a>
+            <span>
+              Quotes can still be misread in context — verify before quoting or sending.
+            </span>
+          </div>
         </div>
       </footer>
     </div>

@@ -478,12 +478,21 @@ export function ScopeItemsPanel({
                     </p>
 
                     {item.quoteVerified && item.quote && (
-                      <div className="mt-1.5 flex items-start gap-1.5 text-[13px] text-slate-600">
-                        <Quote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
-                        <span className="italic text-[#0F1B2D]/80">“{item.quote}”</span>
-                        <span className="ml-1 shrink-0 text-[12px] text-[#1D4ED8] hover:underline">
-                          Highlight
-                        </span>
+                      <div className="mt-1.5 space-y-0.5">
+                        <div className="flex items-start gap-1.5 text-[13px] text-slate-600">
+                          <Quote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                          <span className="italic text-[#0F1B2D]/80">“{item.quote}”</span>
+                          <span className="ml-1 shrink-0 text-[12px] text-[#1D4ED8] hover:underline">
+                            Highlight
+                          </span>
+                        </div>
+                        {item.quoteMessageRef && (
+                          <div className="pl-5 text-[11.5px] text-slate-500 tabular-nums">
+                            {item.quoteMessageRef.sender}
+                            {item.quoteMessageRef.timestamp ? ` · ${item.quoteMessageRef.timestamp}` : ''}
+                            {' · '}Msg #{item.quoteMessageRef.messageIndex}
+                          </div>
+                        )}
                       </div>
                     )}
 
